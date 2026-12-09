@@ -233,7 +233,7 @@ export function SearchPageClient({
                   {Array.from({ length: 4 }).map((_, index) => (
                     <div
                       key={index}
-                      className="aspect-[0.82] animate-pulse rounded-[22px] bg-surface"
+                      className="aspect-[0.82] animate-pulse rounded-md bg-surface"
                     />
                   ))}
                 </div>
@@ -300,7 +300,7 @@ function ProductSearchCard({ product }: { product: ProductSearchResult }) {
   )
 
   return (
-    <div className="overflow-hidden rounded-[22px] border border-border/70 bg-surface text-left transition hover:bg-canvas">
+    <div className="overflow-hidden rounded-md border border-border/70 bg-surface text-left transition hover:bg-canvas">
       <button
         type="button"
         onClick={() => viewerImages.length > 0 && setViewerOpen(true)}

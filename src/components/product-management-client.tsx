@@ -217,7 +217,7 @@ export function ProductManagementClient() {
           return (
           <div
             key={product.id}
-            className="relative overflow-hidden rounded-[22px] bg-surface text-left shadow-soft"
+            className="relative overflow-hidden rounded-md border border-border/70 bg-surface text-left shadow-soft"
           >
             <button
               type="button"

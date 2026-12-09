@@ -141,8 +141,8 @@ export function VendorStoreClient({
     }
   }, [data, initialProductId])
 
-  const reviewPreview = useMemo(
-    () => (Array.isArray(data?.reviews) ? data.reviews.slice(0, 5) : []),
+  const allReviews = useMemo(
+    () => (Array.isArray(data?.reviews) ? data.reviews : []),
     [data?.reviews]
   )
   const selectedProductImages = useMemo(
@@ -261,7 +261,7 @@ export function VendorStoreClient({
               return (
                 <div
                   key={product.id}
-                  className="overflow-hidden rounded-[22px] bg-surface text-left shadow-soft transition"
+                  className="overflow-hidden rounded-md border border-border/70 bg-surface text-left shadow-soft transition"
                 >
                   {/* Image + stock overlay */}
                   <button
@@ -353,29 +353,35 @@ export function VendorStoreClient({
                 reviewCount={data.reviewCount}
               />
             </div>
-            <div className="mt-5 space-y-4">
-              {reviewPreview.map((review) => (
-                <div
-                  key={review.id}
-                  className="border-t border-border pt-4 first:border-t-0 first:pt-0"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="font-semibold text-ink">{review.buyerName}</p>
-                    <div className="flex items-center gap-1 text-brand">
-                      {Array.from({ length: review.rating }).map((_, index) => (
-                        <FiStar key={index} className="fill-brand text-[13px]" />
-                      ))}
+            {allReviews.length > 0 ? (
+              <div className="scrollbar-none mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1">
+                {allReviews.map((review) => (
+                  <article
+                    key={review.id}
+                    className="flex w-[270px] shrink-0 snap-start flex-col justify-between rounded-lg border border-border bg-canvas p-4 sm:w-[310px]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="truncate font-semibold text-ink">{review.buyerName}</p>
+                        <div className="flex shrink-0 items-center gap-0.5 text-brand">
+                          {Array.from({ length: review.rating }).map((_, index) => (
+                            <FiStar key={index} className="fill-brand text-[12px]" />
+                          ))}
+                        </div>
+                      </div>
+                      <p className="mt-2.5 text-sm leading-6 text-muted">
+                        {review.comment}
+                      </p>
                     </div>
-                  </div>
-                  <p className="mt-2 text-sm leading-6 text-muted">
-                    {review.comment}
-                  </p>
-                  <p className="mt-2 text-xs text-muted">
-                    {formatDate(review.createdAt)}
-                  </p>
-                </div>
-              ))}
-            </div>
+                    <p className="mt-3 text-xs text-muted/80">
+                      {formatDate(review.createdAt)}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-4 text-sm text-muted">No reviews yet.</p>
+            )}
           </Card>
         </div>
       </div>
@@ -392,7 +398,7 @@ export function VendorStoreClient({
           <div className="md:grid md:grid-cols-2 md:items-start md:gap-7">
             {/* Gallery — capped so a wide dialog never renders a giant image */}
             <div className="mx-auto w-full max-w-[420px] space-y-3 md:max-w-none">
-              <div className="relative aspect-square overflow-hidden rounded-[24px] bg-canvas">
+              <div className="relative aspect-square overflow-hidden rounded-lg bg-canvas">
                 {selectedProductImages[selectedImageIndex] ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <button

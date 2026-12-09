@@ -1,4 +1,4 @@
-import webpush from "web-push"
+import * as webpush from "web-push"
 
 import { env, hasWebPush } from "@/lib/env"
 import { getSupabaseAdminClient } from "@/lib/supabase/server"

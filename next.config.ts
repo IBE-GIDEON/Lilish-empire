@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   compress: true,
   experimental: {
+    turbopackPluginRuntimeStrategy: "workerThreads",
     optimizePackageImports: [
       "react-icons",
       "react-icons/fi",

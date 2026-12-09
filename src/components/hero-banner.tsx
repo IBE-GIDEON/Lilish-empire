@@ -136,7 +136,7 @@ export function CategoryRail() {
             href={categoryHref(tile)}
             // lg width = (container - 4 gaps of 1.25rem) / 5, so exactly five
             // sit in view and the sixth waits just off the right edge.
-            className="group relative aspect-[3/4] w-[150px] shrink-0 snap-start overflow-hidden rounded-[22px] border border-border/50 bg-canvas shadow-soft lg:w-[calc((100%-5rem)/5)]"
+            className="group relative aspect-[3/4] w-[150px] shrink-0 snap-start overflow-hidden rounded-lg border border-border/50 bg-canvas shadow-soft lg:w-[calc((100%-5rem)/5)]"
           >
             <Image
               src={tile.image}

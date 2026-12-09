@@ -51,7 +51,7 @@ export function ProductFeed({
           {Array.from({ length: 6 }).map((_, index) => (
             <div
               key={index}
-              className="overflow-hidden rounded-[24px] border border-border/70 bg-surface"
+              className="overflow-hidden rounded-md border border-border/70 bg-surface"
             >
               <div className="aspect-square animate-pulse bg-canvas" />
               <div className="space-y-2 p-3">
@@ -92,7 +92,7 @@ function ProductFeedCard({ product }: { product: ProductSearchResult }) {
   )
 
   return (
-    <div className="overflow-hidden rounded-[24px] border border-border/70 bg-surface text-left transition hover:bg-surface/90 active:scale-[0.99]">
+    <div className="overflow-hidden rounded-md border border-border/70 bg-surface text-left transition hover:bg-surface/90 active:scale-[0.99]">
       <button
         type="button"
         onClick={() => viewerImages.length > 0 && setViewerOpen(true)}
