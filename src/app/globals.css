@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Unified Lilish Beauty Empire Black & Crimson Luxury Palette */
+:root,
+html.dark {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #e01936;
+
+  --store-brand: #e01936;
+  --store-whatsapp: #25d366;
+  --store-chrome: #18181a;
+  --store-app: #060606;
+  --store-panel: #0e0e10;
+  --store-surface: #121214;
+  --store-canvas: #09090a;
+  --store-ink: #f5f5f5;
+  --store-muted: #9a9aa0;
+  --store-border: #232326;
+  --store-success: #4ade80;
+  --store-warning: #e5b84b;
+  --store-plum: #0a0a0b;
+  --store-rose: #e01936;
+  --store-gold: #dab866;
+  --store-blush: #241317;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--store-brand);
+  --color-whatsapp: var(--store-whatsapp);
+  --color-chrome: var(--store-chrome);
+  --color-app: var(--store-app);
+  --color-panel: var(--store-panel);
+  --color-surface: var(--store-surface);
+  --color-canvas: var(--store-canvas);
+  --color-ink: var(--store-ink);
+  --color-muted: var(--store-muted);
+  --color-border: var(--store-border);
+  --color-success: var(--store-success);
+  --color-warning: var(--store-warning);
+  --color-buyerBlue: #3a6ea5;
+  --color-plum: var(--store-plum);
+  --color-rose: var(--store-rose);
+  --color-gold: var(--store-gold);
+  --color-blush: var(--store-blush);
+
+  --radius-card: 12px;
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.45);
+
+  --font-cursive: var(--font-great-vibes), cursive;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    background-color: #000000;
+    color: #e01936;
+    overflow-x: clip;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+::selection {
+  background: rgba(224, 25, 54, 0.35);
+  color: #ffffff;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(224, 25, 54, 0.35);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe-nav {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 96px);
+}
+
+/* Keep ported light-utility surfaces obsidian in our black & red luxury store */
+.store-shell .bg-white {
+  background-color: var(--store-surface) !important;
+}
+
+.store-shell .bg-white\/95 {
+  background-color: color-mix(in srgb, var(--store-surface) 95%, transparent) !important;
+}
+
+.store-shell .bg-white\/92 {
+  background-color: color-mix(in srgb, var(--store-surface) 92%, transparent) !important;
+}
+
+.store-shell .hover\:bg-white:hover {
+  background-color: #1d1417 !important;
+}
+
+.store-shell .active\:bg-slate-100:active {
+  background-color: rgba(224, 25, 54, 0.16) !important;
+}
+
+@keyframes cursiveWordWrite {
+  0% {
+    clip-path: inset(-25% 100% -25% -15%);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(-25% -15% -25% -15%);
+    opacity: 1;
+  }
+}
+
+.animate-cursive-word {
+  animation-name: cursiveWordWrite;
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation-fill-mode: both;
+}

@@ -1,0 +1,69 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+interface LoadingScreenProps {
+  /** Total time before fading out in ms (default: 2650) */
+  duration?: number;
+  /** Keep visible without auto-dismissing (used by Next.js loading.tsx) */
+  indeterminate?: boolean;
+  onComplete?: () => void;
+}
+
+const BRAND_WORDS = [
+  { text: "Lilish", delayMs: 120 },
+  { text: "Beauty", delayMs: 700 },
+  { text: "Empire", delayMs: 1280 },
+];
+
+export default function LoadingScreen({
+  duration = 2650,
+  indeterminate = false,
+  onComplete,
+}: LoadingScreenProps) {
+  const [isFadingOut, setIsFadingOut] = useState(false);
+  const [isUnmounted, setIsUnmounted] = useState(false);
+
+  useEffect(() => {
+    if (indeterminate) return;
+
+    const fadeTimer = setTimeout(() => {
+      setIsFadingOut(true);
+    }, duration);
+
+    const unmountTimer = setTimeout(() => {
+      setIsUnmounted(true);
+      onComplete?.();
+    }, duration + 700);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(unmountTimer);
+    };
+  }, [duration, indeterminate, onComplete]);
+
+  if (isUnmounted) return null;
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="Lilish Beauty Empire"
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black px-6 select-none transition-opacity duration-700 ease-out ${
+        isFadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
+      }`}
+    >
+      <h1 className="font-cursive flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-5 gap-y-1 text-center text-5xl sm:text-7xl md:text-8xl font-normal leading-tight text-[#E01936]">
+        {BRAND_WORDS.map(({ text, delayMs }) => (
+          <span
+            key={text}
+            style={{ animationDelay: `${delayMs}ms` }}
+            className="animate-cursive-word inline-block whitespace-nowrap px-1 py-1"
+          >
+            {text}
+          </span>
+        ))}
+      </h1>
+    </div>
+  );
+}
