@@ -26,7 +26,7 @@ export function DesktopNav() {
   })
 
   return (
-    <header className="sticky top-0 z-40 hidden border-b border-white/10 bg-[#070708]/90 backdrop-blur-xl lg:block">
+    <header className="sticky top-0 z-40 hidden border-b border-white/10 bg-[#070708]/95 lg:block">
       <div className="mx-auto flex h-[72px] w-full max-w-[1240px] items-center gap-6 px-6">
         <Link href="/shop" aria-label="Lilish Beauty Empire — shop home">
           <BrandLockup tone="light" priority />

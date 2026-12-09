@@ -48,5 +48,7 @@ export const hasWebPush =
 
 export const isProductionRuntime = process.env.NODE_ENV === "production"
 
-export const canUseDemoMode =
-  env.enableDemoMode || (!isProductionRuntime && !hasSupabase)
+// Prototype / fallback mode: whenever Supabase isn't configured yet, serve the
+// built-in Lilish Beauty Empire catalog & Port Harcourt delivery options both
+// locally and on Vercel production.
+export const canUseDemoMode = env.enableDemoMode || !hasSupabase

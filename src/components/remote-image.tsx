@@ -19,7 +19,11 @@ type RemoteImageProps = {
  * that throw takes down the whole feed. Sellers can paste any image URL, so
  * this component must never be able to crash the page it lives on.
  */
-const OPTIMIZABLE_HOST_PATTERNS = [/\.supabase\.co$/i, /\.supabase\.in$/i]
+const OPTIMIZABLE_HOST_PATTERNS = [
+  /\.supabase\.co$/i,
+  /\.supabase\.in$/i,
+  /^images\.unsplash\.com$/i
+]
 
 function canOptimize(src: string) {
   if (src.startsWith("/")) return true

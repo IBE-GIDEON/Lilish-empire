@@ -6,12 +6,14 @@ import Link from "next/link";
 interface HeroClip {
   src: string;
   objectPosition: string;
+  poster?: string;
 }
 
 const HERO_VIDEOS: HeroClip[] = [
   {
     src: "/videos/clip-1.mp4",
     objectPosition: "object-center",
+    poster: "/videos/poster-1.jpg",
   },
   {
     src: "/videos/clip-2.mp4",
@@ -23,10 +25,31 @@ const HERO_VIDEOS: HeroClip[] = [
   },
 ];
 
+function ensureMobileAutoplayAttrs(video: HTMLVideoElement) {
+  video.defaultMuted = true;
+  video.muted = true;
+  video.playsInline = true;
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "true");
+}
+
 export default function HeroVideoPortal() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [preloadRest, setPreloadRest] = useState(false);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const transitioningRef = useRef(false);
+
+  const playVideoSafely = useCallback((video: HTMLVideoElement | null) => {
+    if (!video) return;
+    ensureMobileAutoplayAttrs(video);
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        // Mobile Low Power Mode fallback is handled by the passive touchstart listener
+      });
+    }
+  }, []);
 
   const goToNext = useCallback(() => {
     if (transitioningRef.current) return;
@@ -34,30 +57,72 @@ export default function HeroVideoPortal() {
     setActiveIndex((prev) => (prev + 1) % HERO_VIDEOS.length);
   }, []);
 
+  // Ensure every mounted <video> carries strict iOS/Android muted + playsInline attributes
+  // and kick off playback on first touch/visibility return if iOS Low Power Mode paused it.
+  useEffect(() => {
+    videoRefs.current.forEach((video) => {
+      if (video) ensureMobileAutoplayAttrs(video);
+    });
+
+    const resumeActive = () => {
+      const current = videoRefs.current[activeIndex];
+      if (current && current.paused) {
+        playVideoSafely(current);
+      }
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") resumeActive();
+    };
+
+    window.addEventListener("touchstart", resumeActive, { passive: true, once: true });
+    window.addEventListener("pointerdown", resumeActive, { passive: true, once: true });
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      window.removeEventListener("touchstart", resumeActive);
+      window.removeEventListener("pointerdown", resumeActive);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [activeIndex, playVideoSafely]);
+
   useEffect(() => {
     transitioningRef.current = false;
     const activeVideo = videoRefs.current[activeIndex];
 
     if (activeVideo) {
-      activeVideo.currentTime = 0;
-      activeVideo.play().catch(() => {});
+      if (activeVideo.readyState >= 1) {
+        try {
+          activeVideo.currentTime = 0;
+        } catch {
+          // Ignore seek before buffer ready
+        }
+      }
+      playVideoSafely(activeVideo);
     }
 
+    // Pause inactive clips after crossfade completes so mobile GPUs decode only 1 video at a time
     const resetTimer = setTimeout(() => {
       videoRefs.current.forEach((video, idx) => {
         if (video && idx !== activeIndex) {
           video.pause();
-          video.currentTime = 0;
+          if (video.readyState >= 1) {
+            try {
+              video.currentTime = 0;
+            } catch {
+              // Ignore
+            }
+          }
         }
       });
-    }, 1050);
+    }, 850);
 
     return () => clearTimeout(resetTimer);
-  }, [activeIndex]);
+  }, [activeIndex, playVideoSafely]);
 
   return (
     <main className="relative h-[100dvh] w-full overflow-hidden bg-black">
-      {/* True 100% Edge-to-Edge Full-Bleed Borderless 3-Video Series (elegantly dimmed for focus) */}
+      {/* Hardware-composited Full-Bleed Borderless 3-Video Series (zero CSS video filters for 60fps mobile) */}
       {HERO_VIDEOS.map((clip, idx) => {
         const isActive = idx === activeIndex;
 
@@ -66,56 +131,68 @@ export default function HeroVideoPortal() {
             key={clip.src}
             ref={(el) => {
               videoRefs.current[idx] = el;
+              if (el) ensureMobileAutoplayAttrs(el);
             }}
             src={clip.src}
+            poster={clip.poster}
             muted
             playsInline
             autoPlay={idx === 0}
-            preload="auto"
+            preload={idx === 0 ? "auto" : preloadRest ? "auto" : "none"}
+            onCanPlay={(e) => {
+              if (idx === 0 && !preloadRest) {
+                setPreloadRest(true);
+              }
+              if (isActive && e.currentTarget.paused) {
+                playVideoSafely(e.currentTarget);
+              }
+            }}
             onEnded={isActive ? goToNext : undefined}
             aria-hidden={!isActive}
-            className={`absolute inset-0 h-full w-full object-cover ${clip.objectPosition} brightness-[0.55] contrast-[1.06] saturate-[0.92] transform-gpu transition-opacity duration-1000 ease-in-out ${
+            className={`absolute inset-0 h-full w-full object-cover ${clip.objectPosition} transition-opacity duration-700 ease-out will-change-[opacity] ${
               isActive ? "opacity-100 z-0" : "opacity-0 z-0 pointer-events-none"
             }`}
           />
         );
       })}
 
-      {/* Atmospheric Dark Scrim & Soft Vignette — keeps focus effortlessly on the brand & buttons */}
+      {/* Static Hardware-Composited Dark Scrim (replaces costly per-frame CSS video filters) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-black/75 via-black/35 to-black/75"
+        className="pointer-events-none absolute inset-0 z-10 bg-black/50"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.38)_0%,rgba(0,0,0,0.12)_55%,rgba(0,0,0,0.55)_100%)]"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-black/65 via-black/20 to-black/70"
       />
 
       {/* Minimal Top Brand Mark */}
       <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-center pt-8 sm:pt-10 px-6">
         <Link
           href="/"
-          className="font-cursive text-3xl sm:text-[2.5rem] text-[#E01936] tracking-normal drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)] transition-opacity duration-300 hover:opacity-85"
+          className="font-cursive text-3xl sm:text-[2.5rem] text-[#E01936] tracking-normal [text-shadow:0_4px_18px_rgba(0,0,0,0.95)] transition-opacity duration-300 hover:opacity-85"
         >
           Lilish Beauty Empire
         </Link>
       </header>
 
-      {/* Center Minimal Luxury 2-Button Portal */}
+      {/* Center Minimal Luxury 2-Button Portal (no live backdrop-blur over video for zero mobile stutter) */}
       <section className="relative z-20 flex h-full w-full items-center justify-center px-7">
         <div className="flex w-full max-w-[300px] flex-col items-center justify-center gap-3.5 sm:max-w-none sm:flex-row sm:gap-5">
           <Link
             href="/shop"
-            className="group relative inline-flex w-full sm:w-56 items-center justify-center overflow-hidden rounded-[2px] bg-[#C8102E] border border-[#E01936]/90 px-9 py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-white shadow-[0_14px_38px_rgba(0,0,0,0.55)] transition-all duration-300 ease-out hover:-translate-y-[1px] hover:bg-[#E01936] hover:border-[#FF2E4C]/70 hover:shadow-[0_16px_44px_rgba(224,25,54,0.32)] active:translate-y-0 active:scale-[0.99]"
+            prefetch
+            className="inline-flex w-full sm:w-56 items-center justify-center rounded-[2px] bg-[#C8102E] border border-[#E01936]/90 px-9 py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-white shadow-[0_14px_38px_rgba(0,0,0,0.55)] transition-colors duration-200 hover:bg-[#E01936] active:scale-[0.99]"
           >
-            <span>Shop Now</span>
+            Shop Now
           </Link>
 
           <Link
             href="/services"
-            className="group relative inline-flex w-full sm:w-56 items-center justify-center overflow-hidden rounded-[2px] bg-black/65 backdrop-blur-md border border-white/35 px-9 py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-white/95 shadow-[0_14px_38px_rgba(0,0,0,0.55)] transition-all duration-300 ease-out hover:-translate-y-[1px] hover:bg-[#C8102E] hover:border-[#E01936] hover:text-white hover:shadow-[0_16px_44px_rgba(224,25,54,0.28)] active:translate-y-0 active:scale-[0.99]"
+            prefetch
+            className="inline-flex w-full sm:w-56 items-center justify-center rounded-[2px] bg-black/75 border border-white/35 px-9 py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-white/95 shadow-[0_14px_38px_rgba(0,0,0,0.55)] transition-colors duration-200 hover:bg-[#C8102E] hover:border-[#E01936] hover:text-white active:scale-[0.99]"
           >
-            <span>See Services</span>
+            See Services
           </Link>
         </div>
       </section>

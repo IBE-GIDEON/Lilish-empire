@@ -1316,11 +1316,12 @@ export function peekCachedMarketplaceSearch(
 }
 
 export function peekCachedProductFeed(query = ""): ProductSearchResult[] {
-  return (
-    readPersistedCache<ProductSearchResult[]>(
-      persistedCacheKeys.productFeed(query.trim().toLowerCase())
-    ) ?? []
+  const cached = readPersistedCache<ProductSearchResult[]>(
+    persistedCacheKeys.productFeed(query.trim().toLowerCase())
   )
+  if (cached?.length) return cached
+  if (!hasSupabase && canUseDemoMode) return getProductFeed(query)
+  return []
 }
 
 export function peekCachedBuyerOrders(userId: string): OrderDetail[] {
@@ -1336,9 +1337,12 @@ export function peekCachedSellerOrders(userId: string): OrderDetail[] {
 }
 
 export function peekCachedVendorDetail(vendorId: string): VendorDetail | null {
-  return normalizeCachedVendorDetail(
+  const cached = normalizeCachedVendorDetail(
     readPersistedCache<VendorDetail>(persistedCacheKeys.vendorDetail(vendorId))
   )
+  if (cached) return cached
+  if (!hasSupabase && canUseDemoMode) return getVendorDetailDemo(vendorId)
+  return null
 }
 
 export async function loadVendors(

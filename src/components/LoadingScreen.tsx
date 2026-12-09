@@ -11,13 +11,13 @@ interface LoadingScreenProps {
 }
 
 const BRAND_WORDS = [
-  { text: "Lilish", delayMs: 120 },
-  { text: "Beauty", delayMs: 700 },
-  { text: "Empire", delayMs: 1280 },
+  { text: "Lilish", delayMs: 80 },
+  { text: "Beauty", delayMs: 560 },
+  { text: "Empire", delayMs: 1040 },
 ];
 
 export default function LoadingScreen({
-  duration = 2650,
+  duration = 2050,
   indeterminate = false,
   onComplete,
 }: LoadingScreenProps) {
@@ -34,7 +34,7 @@ export default function LoadingScreen({
     const unmountTimer = setTimeout(() => {
       setIsUnmounted(true);
       onComplete?.();
-    }, duration + 700);
+    }, duration + 550);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -49,7 +49,7 @@ export default function LoadingScreen({
       role="status"
       aria-live="polite"
       aria-label="Lilish Beauty Empire"
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black px-6 select-none transition-opacity duration-700 ease-out ${
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black px-6 select-none will-change-[opacity] transition-opacity duration-500 ease-out ${
         isFadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >

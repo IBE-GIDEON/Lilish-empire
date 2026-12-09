@@ -92,7 +92,7 @@ function ProductFeedCard({ product }: { product: ProductSearchResult }) {
   )
 
   return (
-    <div className="overflow-hidden rounded-md border border-border/70 bg-surface text-left transition hover:bg-surface/90 active:scale-[0.99]">
+    <div className="perf-card overflow-hidden rounded-md border border-border/70 bg-surface text-left transition-colors hover:bg-surface/90">
       <button
         type="button"
         onClick={() => viewerImages.length > 0 && setViewerOpen(true)}
@@ -121,7 +121,7 @@ function ProductFeedCard({ product }: { product: ProductSearchResult }) {
           </div>
         ) : (
           /* In stock — small dot badge top-left */
-          <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full bg-black/65 backdrop-blur-sm px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white/90">
+          <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white/90">
             <span className="h-1.5 w-1.5 rounded-full bg-[#DAB866]" />
             In Stock
           </span>

@@ -115,6 +115,11 @@ html.dark {
   padding-bottom: calc(env(safe-area-inset-bottom) + 96px);
 }
 
+.perf-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 260px 320px;
+}
+
 /* Keep ported light-utility surfaces obsidian in our black & red luxury store */
 .store-shell .bg-white {
   background-color: var(--store-surface) !important;

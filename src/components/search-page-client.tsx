@@ -139,7 +139,7 @@ export function SearchPageClient({
         <div
           ref={stickyRef}
           data-compact="false"
-          className="group pointer-events-none sticky top-0 z-20 -mb-12 lg:top-[72px] border-b border-transparent bg-transparent transition-colors duration-200 data-[compact=true]:border-black/5 data-[compact=true]:bg-white/70 data-[compact=true]:backdrop-blur-md dark:data-[compact=true]:border-white/10 dark:data-[compact=true]:bg-black/40"
+          className="group pointer-events-none sticky top-0 z-20 -mb-12 lg:top-[72px] border-b border-transparent bg-transparent transition-colors duration-200 data-[compact=true]:border-white/10 data-[compact=true]:bg-[#080809]/95"
         >
           <div className="flex h-12 items-center justify-center">
             <span className="translate-y-1 text-sm font-semibold tracking-[-0.01em] text-ink opacity-0 transition duration-200 group-data-[compact=true]:translate-y-0 group-data-[compact=true]:opacity-100 dark:text-white">
@@ -300,7 +300,7 @@ function ProductSearchCard({ product }: { product: ProductSearchResult }) {
   )
 
   return (
-    <div className="overflow-hidden rounded-md border border-border/70 bg-surface text-left transition hover:bg-canvas">
+    <div className="perf-card overflow-hidden rounded-md border border-border/70 bg-surface text-left transition-colors hover:bg-canvas">
       <button
         type="button"
         onClick={() => viewerImages.length > 0 && setViewerOpen(true)}

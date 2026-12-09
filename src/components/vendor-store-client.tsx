@@ -294,7 +294,7 @@ export function VendorStoreClient({
                       </div>
                     ) : (
                       /* In stock — small dot badge top-left */
-                      <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full bg-black/65 backdrop-blur-sm px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white/90">
+                      <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white/90">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#DAB866]" />
                         In Stock
                       </span>

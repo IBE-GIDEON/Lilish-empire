@@ -155,7 +155,7 @@ export function HomePageClient({
     <div
       ref={stickyRef}
       data-compact="false"
-      className="group pointer-events-none sticky top-0 z-20 -mb-12 lg:top-[72px] border-b border-transparent bg-transparent transition-colors duration-200 data-[compact=true]:border-black/5 data-[compact=true]:bg-white/70 data-[compact=true]:backdrop-blur-md dark:data-[compact=true]:border-white/10 dark:data-[compact=true]:bg-black/40"
+      className="group pointer-events-none sticky top-0 z-20 -mb-12 lg:top-[72px] border-b border-transparent bg-transparent transition-colors duration-200 data-[compact=true]:border-white/10 data-[compact=true]:bg-[#080809]/95"
     >
       <div className="flex h-12 items-center justify-center">
         <span className="translate-y-1 font-cursive text-xl text-[#E01936] opacity-0 transition duration-200 group-data-[compact=true]:translate-y-0 group-data-[compact=true]:opacity-100">
@@ -236,7 +236,7 @@ export function HomePageClient({
 
       <div className="mt-3 hidden items-center justify-between gap-3 lg:mx-auto lg:flex lg:max-w-xl">
         <p className="text-xs font-medium text-white/70">{resultCopy}</p>
-        <span className="shrink-0 rounded-full border border-white/20 bg-white/15 px-3 py-1.5 text-[11px] font-semibold text-white/85 backdrop-blur-sm">
+        <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white/85">
           {visibleResultCount} {resultLabel}
         </span>
       </div>
