@@ -16,8 +16,7 @@ export function createInitialDemoState(): DemoState {
         email: "client@lilishempire.com",
         phone: "+2349018646655",
         fullName: "Chidinma Eze",
-        profilePhotoUrl:
-          "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&q=80",
+        profilePhotoUrl: "/banners/tile-bodycare.jpg",
         accountType: "buyer",
         createdAt: daysAgo(90)
       },
@@ -135,10 +134,9 @@ export function createInitialDemoState(): DemoState {
         description: "Concentrated brightening glow serum formulated to hydrate, even tone, and boost glass-skin clarity.",
         price: 28500,
         compareAtPrice: 34000,
-        photoUrl:
-          "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80",
+        photoUrl: "/banners/tile-bodycare.jpg",
         photoUrls: [
-          "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80",
+          "/banners/tile-bodycare.jpg",
           "/banners/lilish-hero-beauty.jpg"
         ],
         inStock: true,
@@ -163,11 +161,8 @@ export function createInitialDemoState(): DemoState {
         category: "bodycare",
         description: "Deep-moisture spa body butter with delicate crimson rose & vanilla scent for lasting softness.",
         price: 19500,
-        photoUrl:
-          "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80",
-        photoUrls: [
-          "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80"
-        ],
+        photoUrl: "/banners/tile-accessories.jpg",
+        photoUrls: ["/banners/tile-accessories.jpg"],
         inStock: true,
         createdAt: daysAgo(9)
       },
@@ -203,10 +198,9 @@ export function createInitialDemoState(): DemoState {
         category: "accessories",
         description: "Curated beauty accessories box featuring a double-lined crimson silk bonnet, wide-tooth gold comb & gloss.",
         price: 24500,
-        photoUrl:
-          "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&q=80",
+        photoUrl: "/banners/prod-lipkit.jpg",
         photoUrls: [
-          "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&q=80",
+          "/banners/prod-lipkit.jpg",
           "/banners/lilish-hero-hair.jpg"
         ],
         inStock: true,

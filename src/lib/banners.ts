@@ -69,7 +69,7 @@ export const CATEGORY_TILES: CategoryTile[] = [
   },
   {
     id: "bodycare",
-    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80",
+    image: "/banners/tile-bodycare.jpg",
     label: "Body Care & Spa",
     caption: "Body oils, scrubs & soft-life rituals",
     term: "bodycare"
@@ -83,7 +83,7 @@ export const CATEGORY_TILES: CategoryTile[] = [
   },
   {
     id: "accessories",
-    image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80",
+    image: "/banners/tile-accessories.jpg",
     label: "Beauty Accessories",
     caption: "Bonnets, brushes, lashes & gift sets",
     term: "accessories"

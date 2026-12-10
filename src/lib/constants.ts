@@ -20,7 +20,7 @@ export const BRAND = {
 
 export const APP_NAME = "Lilish Beauty Empire"
 export const DEMO_OTP = "123456"
-export const DEMO_STATE_KEY = "lilish-demo-state-v2"
+export const DEMO_STATE_KEY = "lilish-demo-state-v3"
 export const DEMO_USER_KEY = "lilish-demo-user"
 export const AUTH_SNAPSHOT_KEY = "lilish-auth-snapshot"
 export const VIEW_MODE_KEY = "lilish-view-mode"
