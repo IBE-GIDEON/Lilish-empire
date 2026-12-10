@@ -67,9 +67,9 @@ export function GlobalCart() {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+74px)] z-40 flex justify-center px-4">
+      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+80px)] z-40 flex justify-center px-3 sm:px-4 md:bottom-6">
         <button
-          className="pointer-events-auto inline-flex min-w-[168px] items-center justify-between gap-3 rounded-full bg-chrome px-5 py-3 text-sm font-semibold text-brand shadow-lg"
+          className="pointer-events-auto inline-flex min-w-[136px] items-center justify-between gap-2.5 rounded-full bg-chrome px-4 py-2.5 text-sm font-semibold text-brand shadow-lg sm:min-w-[168px] sm:gap-3 sm:px-5 sm:py-3"
           onClick={() => setOpen(true)}
         >
           <span className="inline-flex items-center gap-2">

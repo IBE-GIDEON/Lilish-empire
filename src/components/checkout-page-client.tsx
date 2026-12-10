@@ -357,12 +357,12 @@ export function CheckoutPageClient() {
   const summary = savedAddress ? addressSummary(savedAddress) : null
 
   return (
-    <div className={`${PAGE_WIDTH.wide} px-4 pb-16 pt-4 lg:px-6`}>
-      <h1 className="text-[28px] font-bold tracking-[-0.03em] text-ink lg:text-[32px]">
+    <div className={`${PAGE_WIDTH.wide} px-3 pb-safe-nav pt-4 sm:px-4 md:px-6 md:pb-16`}>
+      <h1 className="text-[24px] font-bold tracking-[-0.03em] text-ink sm:text-[28px] lg:text-[32px]">
         Checkout
       </h1>
 
-      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="space-y-4">
           <StepCard
             index={1}
@@ -586,14 +586,14 @@ export function CheckoutPageClient() {
                       ).map(([label, value]) => (
                         <div
                           key={label}
-                          className="flex items-center justify-between gap-3"
+                          className="flex flex-wrap items-center justify-between gap-2"
                         >
                           <dt className="text-muted">{label}</dt>
                           <dd
                             className={
                               label === "Account number"
-                                ? "select-all font-mono text-base font-bold tracking-wide text-ink"
-                                : "font-semibold text-ink"
+                                ? "select-all break-all font-mono text-base font-bold tracking-wide text-ink"
+                                : "break-words font-semibold text-ink"
                             }
                           >
                             {value}

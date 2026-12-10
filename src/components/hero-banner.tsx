@@ -43,7 +43,7 @@ export function HeroBanner() {
       aria-roledescription="carousel"
       aria-label="Featured collections"
     >
-      <div className="relative h-[400px] sm:h-[460px] lg:h-[540px]">
+      <div className="relative h-[300px] sm:h-[380px] md:h-[440px] lg:h-[520px] xl:h-[560px]">
         {HERO_SLIDES.map((slide, slideIndex) => (
           <div
             key={slide.id}
@@ -66,17 +66,17 @@ export function HeroBanner() {
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20"
             />
             <div className="absolute inset-0 flex items-end">
-              <div className="mx-auto w-full max-w-[1240px] px-4 pb-6 sm:pb-8 lg:px-6 lg:pb-12">
+              <div className="mx-auto w-full max-w-[1280px] px-4 pb-6 sm:pb-8 md:px-6 lg:pb-12">
                 <div className="flex flex-col [text-shadow:0_2px_12px_rgba(0,0,0,0.65)] lg:max-w-2xl">
-                  <h2 className="text-[34px] font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-[42px] lg:text-[54px]">
+                  <h2 className="text-[28px] font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-[38px] md:text-[44px] lg:text-[54px]">
                     {slide.title}
                   </h2>
-                  <p className="mt-2 max-w-md text-sm leading-6 text-white/85 lg:text-base">
+                  <p className="mt-2 max-w-md text-xs leading-5 text-white/85 sm:text-sm sm:leading-6 lg:text-base">
                     {slide.subtitle}
                   </p>
                   <Link
                     href={slide.href}
-                    className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#C8102E] px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-[#E01936] active:scale-[0.99]"
+                    className="mt-4 sm:mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#C8102E] px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white shadow-soft transition hover:bg-[#E01936] active:scale-[0.99]"
                   >
                     {slide.ctaLabel}
                     <FiArrowRight aria-hidden="true" />
@@ -87,8 +87,8 @@ export function HeroBanner() {
           </div>
         ))}
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-4 lg:bottom-6">
-          <div className="mx-auto flex w-full max-w-[1240px] justify-end gap-2 px-4 lg:px-6">
+        <div className="pointer-events-none absolute inset-x-0 bottom-4 md:bottom-5 lg:bottom-6">
+          <div className="mx-auto flex w-full max-w-[1280px] justify-end gap-2 px-4 md:px-6">
             {HERO_SLIDES.map((slide, slideIndex) => (
               <button
                 key={slide.id}
@@ -129,20 +129,18 @@ export function CategoryRail() {
       {/* Stays a scroller at every width. It used to become a 5-column grid at
           lg, which pinned it to exactly five and wrapped a sixth onto a second
           row. The width below keeps five across on desktop — the rest scroll. */}
-      <div className="scrollbar-none mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 lg:gap-5">
+      <div className="scrollbar-none mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1 sm:gap-3 md:gap-4 lg:gap-5">
         {CATEGORY_TILES.map((tile) => (
           <Link
             key={tile.id}
             href={categoryHref(tile)}
-            // lg width = (container - 4 gaps of 1.25rem) / 5, so exactly five
-            // sit in view and the sixth waits just off the right edge.
-            className="group relative aspect-[3/4] w-[150px] shrink-0 snap-start overflow-hidden rounded-lg border border-border/50 bg-canvas shadow-soft lg:w-[calc((100%-5rem)/5)]"
+            className="group relative aspect-[3/4] w-[136px] shrink-0 snap-start overflow-hidden rounded-lg border border-border/50 bg-canvas shadow-soft sm:w-[168px] md:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/5)] xl:w-[calc((100%-6.25rem)/6)]"
           >
             <Image
               src={tile.image}
               alt=""
               fill
-              sizes="(max-width: 1024px) 150px, 220px"
+              sizes="(max-width: 639px) 140px, (max-width: 1023px) 24vw, 220px"
               className="object-cover transition duration-500 group-hover:scale-[1.06]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />

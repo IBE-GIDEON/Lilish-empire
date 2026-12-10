@@ -177,7 +177,7 @@ export function OrdersPageClient() {
   // Render
   // ------------------------------------------------------------------
   return (
-    <div className={`${PAGE_WIDTH.content} space-y-4 p-4 pb-safe-nav lg:py-8`}>
+    <div className={`${PAGE_WIDTH.content} space-y-4 px-3 py-4 pb-safe-nav sm:px-4 md:px-6 lg:py-8`}>
       <SectionHeading title="Orders" />
 
       {/* Tab switcher — only shown to sellers */}
@@ -194,7 +194,7 @@ export function OrdersPageClient() {
               aria-selected={tab === t}
               aria-label={t === "purchases" ? "My Purchases" : "My Store Orders"}
               className={cn(
-                "rounded-full px-4 py-3 text-sm font-semibold transition",
+                "rounded-full px-2.5 py-2.5 text-xs font-semibold transition sm:px-4 sm:py-3 sm:text-sm",
                 tab === t ? "bg-chrome text-white" : "text-muted"
               )}
               onClick={() => setTab(t)}

@@ -46,7 +46,7 @@ export function BrandLockup({
         tone === "light" ? "text-[#E01936]" : "text-[#C8102E]",
         className ? className : "text-3xl"
       )}
-      style={{ fontSize: "clamp(1.25rem, 4.6vw, 2.0rem)" }}
+      style={{ fontSize: "clamp(1.2rem, 4.2vw, 1.9rem)" }}
     >
       Lilish Beauty Empire
     </span>

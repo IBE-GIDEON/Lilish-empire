@@ -2,14 +2,14 @@ import Link from "next/link";
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen w-full bg-black text-white flex flex-col items-center justify-center px-6 text-center gap-6">
+    <main className="min-h-[100dvh] w-full bg-black text-white flex flex-col items-center justify-center px-5 py-12 text-center gap-6">
       <Link
         href="/"
-        className="font-cursive text-4xl sm:text-5xl text-[#E01936]"
+        className="font-cursive text-[clamp(2.25rem,8vw,3.5rem)] leading-tight text-[#E01936]"
       >
         Lilish Beauty Empire
       </Link>
-      <p className="text-xs uppercase tracking-[0.3em] text-white/70">
+      <p className="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-white/70">
         Services — Coming Next
       </p>
       <Link

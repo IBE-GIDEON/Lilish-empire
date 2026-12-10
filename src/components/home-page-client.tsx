@@ -155,7 +155,7 @@ export function HomePageClient({
     <div
       ref={stickyRef}
       data-compact="false"
-      className="group pointer-events-none sticky top-0 z-20 -mb-12 lg:top-[72px] border-b border-transparent bg-transparent transition-colors duration-200 data-[compact=true]:border-white/10 data-[compact=true]:bg-[#080809]/95"
+      className="group pointer-events-none sticky top-0 z-20 -mb-12 md:top-[68px] lg:top-[72px] border-b border-transparent bg-transparent transition-colors duration-200 data-[compact=true]:border-white/10 data-[compact=true]:bg-[#080809]/95"
     >
       <div className="flex h-12 items-center justify-center">
         <span className="translate-y-1 font-cursive text-xl text-[#E01936] opacity-0 transition duration-200 group-data-[compact=true]:translate-y-0 group-data-[compact=true]:opacity-100">
@@ -166,7 +166,7 @@ export function HomePageClient({
   )
   const header = (
     <>
-    <div className="relative overflow-hidden bg-[#09090A] px-4 pb-5 pt-3 text-white lg:px-6 lg:pb-4 lg:pt-6">
+    <div className="relative overflow-hidden bg-[#09090A] px-3 pb-4 pt-3 text-white sm:px-4 md:px-6 md:pb-4 md:pt-5 lg:pt-6">
       <Image
         src="/banners/lilish-hero-hair.jpg"
         alt=""
@@ -181,11 +181,11 @@ export function HomePageClient({
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-[#09090A]/85 to-[#09090A]"
       />
 
-      <div className="relative mx-auto w-full max-w-[1240px]">
-      <div className="flex items-center justify-between gap-3 lg:hidden">
+      <div className="relative mx-auto w-full max-w-[1280px]">
+      <div className="flex items-center justify-between gap-2 sm:gap-3 md:hidden">
         <h1 className="flex min-w-0">
           {searchOnly ? (
-            <span className="text-[36px] font-bold leading-none tracking-[-0.04em] text-white drop-shadow-sm">
+            <span className="text-[32px] sm:text-[36px] font-bold leading-none tracking-[-0.04em] text-white drop-shadow-sm">
               {pageTitle}
             </span>
           ) : (
@@ -195,7 +195,7 @@ export function HomePageClient({
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/services"
-            className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90"
+            className="rounded-full border border-white/15 bg-white/5 px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-white/90"
           >
             Services
           </Link>
@@ -207,13 +207,13 @@ export function HomePageClient({
             <Avatar
               src={profile?.profilePhotoUrl}
               alt={profile?.fullName ?? "Profile"}
-              className="h-10 w-10 border border-white/15 bg-white/10 text-white shadow-sm"
+              className="h-9 w-9 sm:h-10 sm:w-10 border border-white/15 bg-white/10 text-white shadow-sm"
             />
           </Link>
         </div>
       </div>
 
-      <div className="relative mt-4 flex-1 lg:mx-auto lg:mt-0 lg:max-w-xl">
+      <div className="relative mt-3.5 flex-1 md:mx-auto md:mt-0 md:max-w-xl">
         <FiSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/50" />
         <Input
           className="border-white/12 bg-white/[0.06] pl-11 pr-11 text-white shadow-none placeholder:text-white/45 focus:border-white/30 focus:ring-0"
@@ -234,7 +234,7 @@ export function HomePageClient({
         ) : null}
       </div>
 
-      <div className="mt-3 hidden items-center justify-between gap-3 lg:mx-auto lg:flex lg:max-w-xl">
+      <div className="mt-3 hidden items-center justify-between gap-3 md:mx-auto md:flex md:max-w-xl">
         <p className="text-xs font-medium text-white/70">{resultCopy}</p>
         <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white/85">
           {visibleResultCount} {resultLabel}
@@ -284,7 +284,7 @@ export function HomePageClient({
             the same burgundy, so they read as one block rather than a card
             floating on the page. */}
         <HeroBanner />
-        <div className="mx-auto w-full max-w-[1240px] px-4 pt-6 lg:px-6">
+        <div className="mx-auto w-full max-w-[1280px] px-3 pt-5 sm:px-4 md:px-6 md:pt-6">
           <CategoryRail />
         </div>
       </div>

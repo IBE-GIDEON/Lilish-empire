@@ -167,22 +167,22 @@ export default function HeroVideoPortal() {
       />
 
       {/* Minimal Top Brand Mark */}
-      <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-center pt-8 sm:pt-10 px-6">
+      <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-center pt-5 sm:pt-8 md:pt-10 px-4 sm:px-6">
         <Link
           href="/"
-          className="font-cursive text-3xl sm:text-[2.5rem] text-[#E01936] tracking-normal [text-shadow:0_4px_18px_rgba(0,0,0,0.95)] transition-opacity duration-300 hover:opacity-85"
+          className="font-cursive text-[clamp(1.7rem,5vw,2.65rem)] text-[#E01936] tracking-normal [text-shadow:0_4px_18px_rgba(0,0,0,0.95)] transition-opacity duration-300 hover:opacity-85"
         >
           Lilish Beauty Empire
         </Link>
       </header>
 
       {/* Center Minimal Luxury 2-Button Portal (no live backdrop-blur over video for zero mobile stutter) */}
-      <section className="relative z-20 flex h-full w-full items-center justify-center px-7">
-        <div className="flex w-full max-w-[300px] flex-col items-center justify-center gap-3.5 sm:max-w-none sm:flex-row sm:gap-5">
+      <section className="relative z-20 flex h-full w-full items-center justify-center px-5 py-20 sm:px-8">
+        <div className="flex w-full max-w-[280px] flex-col items-center justify-center gap-3.5 sm:max-w-none sm:flex-row sm:gap-5">
           <Link
             href="/shop"
             prefetch
-            className="inline-flex w-full sm:w-56 items-center justify-center rounded-[2px] bg-[#C8102E] border border-[#E01936]/90 px-9 py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-white shadow-[0_14px_38px_rgba(0,0,0,0.55)] transition-colors duration-200 hover:bg-[#E01936] active:scale-[0.99]"
+            className="inline-flex w-full sm:w-52 md:w-56 items-center justify-center rounded-[2px] bg-[#C8102E] border border-[#E01936]/90 px-7 sm:px-9 py-3.5 sm:py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] sm:tracking-[0.28em] text-white shadow-[0_14px_38px_rgba(0,0,0,0.55)] transition-colors duration-200 hover:bg-[#E01936] active:scale-[0.99]"
           >
             Shop Now
           </Link>
@@ -190,7 +190,7 @@ export default function HeroVideoPortal() {
           <Link
             href="/services"
             prefetch
-            className="inline-flex w-full sm:w-56 items-center justify-center rounded-[2px] bg-black/75 border border-white/35 px-9 py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-white/95 shadow-[0_14px_38px_rgba(0,0,0,0.55)] transition-colors duration-200 hover:bg-[#C8102E] hover:border-[#E01936] hover:text-white active:scale-[0.99]"
+            className="inline-flex w-full sm:w-52 md:w-56 items-center justify-center rounded-[2px] bg-black/75 border border-white/35 px-7 sm:px-9 py-3.5 sm:py-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] sm:tracking-[0.28em] text-white/95 shadow-[0_14px_38px_rgba(0,0,0,0.55)] transition-colors duration-200 hover:bg-[#C8102E] hover:border-[#E01936] hover:text-white active:scale-[0.99]"
           >
             See Services
           </Link>

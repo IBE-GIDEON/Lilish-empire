@@ -198,12 +198,12 @@ export function ProductManagementClient() {
   }
 
   return (
-    <div className={`${PAGE_WIDTH.wide} space-y-4 p-4 pb-safe-nav lg:py-8`}>
+    <div className={`${PAGE_WIDTH.wide} space-y-4 px-3 py-4 pb-safe-nav sm:px-4 md:px-6 lg:py-8`}>
       <SectionHeading
         title="Manage products"
         action={
           <Button
-            className="px-4 py-2 text-xs"
+            className="px-3.5 py-2 text-xs sm:px-4"
             onClick={() => openProductEditor()}
           >
             Add New Product
@@ -211,18 +211,18 @@ export function ProductManagementClient() {
         }
       />
 
-      <div className="grid w-full grid-cols-2 gap-3 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
+      <div className="grid w-full grid-cols-2 gap-2.5 sm:gap-3.5 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
         {products.map((product) => {
           const primaryImage = getPrimaryProductImage(product)
           return (
           <div
             key={product.id}
-            className="relative overflow-hidden rounded-md border border-border/70 bg-surface text-left shadow-soft"
+            className="perf-card relative overflow-hidden rounded-md border border-border/70 bg-surface text-left shadow-soft"
           >
             <button
               type="button"
               aria-label={`Share ${product.name}`}
-              className="absolute left-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-black/75"
+              className="absolute left-2.5 top-2.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white transition hover:bg-black/90 sm:left-3 sm:top-3 sm:h-9 sm:w-9"
               onClick={() => shareProductLink(product)}
             >
               <FiShare2 className="text-sm" aria-hidden="true" />
@@ -236,7 +236,7 @@ export function ProductManagementClient() {
               <RemoteImage
                 src={primaryImage}
                 alt={product.name}
-                sizes="(max-width: 430px) 50vw, (max-width: 1024px) 33vw, 260px"
+                sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 25vw"
               />
               {product.photoUrls.length > 1 ? (
                 <span className="absolute right-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-white">
@@ -354,7 +354,7 @@ export function ProductManagementClient() {
             </select>
           </label>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="text-[12px] font-semibold text-muted">
                 Price (₦)

@@ -134,12 +134,12 @@ export function SearchPageClient({
   }, [category, deferredQuery, refreshToken])
 
   return (
-    <div className="pb-6 pt-0">
+    <div className="pb-safe-nav pt-0">
       <div className="bg-canvas">
         <div
           ref={stickyRef}
           data-compact="false"
-          className="group pointer-events-none sticky top-0 z-20 -mb-12 lg:top-[72px] border-b border-transparent bg-transparent transition-colors duration-200 data-[compact=true]:border-white/10 data-[compact=true]:bg-[#080809]/95"
+          className="group pointer-events-none sticky top-0 z-20 -mb-12 md:top-[68px] lg:top-[72px] border-b border-transparent bg-transparent transition-colors duration-200 data-[compact=true]:border-white/10 data-[compact=true]:bg-[#080809]/95"
         >
           <div className="flex h-12 items-center justify-center">
             <span className="translate-y-1 text-sm font-semibold tracking-[-0.01em] text-ink opacity-0 transition duration-200 group-data-[compact=true]:translate-y-0 group-data-[compact=true]:opacity-100 dark:text-white">
@@ -148,8 +148,8 @@ export function SearchPageClient({
           </div>
         </div>
 
-        <div className={`${PAGE_WIDTH.wide} bg-canvas px-4 pb-3 pt-3 lg:px-6`}>
-          <h1 className="text-[32px] font-bold tracking-[-0.04em] text-ink">Search</h1>
+        <div className={`${PAGE_WIDTH.wide} bg-canvas px-3 pb-3 pt-3 sm:px-4 md:px-6`}>
+          <h1 className="text-[26px] font-bold tracking-[-0.04em] text-ink sm:text-[32px]">Search</h1>
           <p className="mt-1 text-sm text-muted">
             {VENDOR_DISCOVERY_ENABLED
               ? "Search products, stores, categories, or cities in one place."
@@ -217,7 +217,7 @@ export function SearchPageClient({
           </div>
         </div>
 
-        <div className={`${PAGE_WIDTH.wide} space-y-6 px-4 py-4 lg:px-6`}>
+        <div className={`${PAGE_WIDTH.wide} space-y-6 px-3 py-4 sm:px-4 md:px-6`}>
           {showProducts ? (
             <section>
               <SectionHeading
@@ -229,7 +229,7 @@ export function SearchPageClient({
                 }
               />
               {loading ? (
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
                   {Array.from({ length: 4 }).map((_, index) => (
                     <div
                       key={index}
@@ -238,7 +238,7 @@ export function SearchPageClient({
                   ))}
                 </div>
               ) : results.products.length > 0 ? (
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
                   {results.products.map((product) => (
                     <ProductSearchCard key={product.id} product={product} />
                   ))}
@@ -312,31 +312,33 @@ function ProductSearchCard({ product }: { product: ProductSearchResult }) {
           <img
             src={primaryImage}
             alt={product.name}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
         ) : null}
         {product.photoUrls.length > 1 ? (
-          <span className="absolute bottom-3 right-3 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-white">
+          <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-white sm:bottom-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[11px]">
             +{product.photoUrls.length - 1}
           </span>
         ) : null}
       </button>
       <Link
         href={`/vendor/${product.vendor.id}?product=${product.id}`}
-        className="block space-y-2 p-3"
+        className="block space-y-1.5 p-2.5 sm:space-y-2 sm:p-3"
       >
-        <p className="line-clamp-2 text-sm font-semibold text-ink">{product.name}</p>
+        <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink sm:text-sm sm:leading-5">{product.name}</p>
         <PriceTag
           price={product.price}
           compareAtPrice={product.compareAtPrice}
         />
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge className="bg-canvas text-[11px]">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <Badge className="bg-canvas px-2 py-0.5 text-[10px] sm:px-2.5 sm:py-1 sm:text-[11px]">
             {getProductCategoryLabel(product.category)}
           </Badge>
           <span
             className={cn(
-              "inline-flex rounded-full px-2.5 py-1 text-[11px] font-medium",
+              "inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium sm:px-2.5 sm:py-1 sm:text-[11px]",
               product.inStock
                 ? "bg-[#DAB866]/12 text-[#E5C97B]"
                 : "bg-white/[0.06] text-white/50"

@@ -62,16 +62,16 @@ export function Textarea({
 /**
  * The three page widths, and the only place they are defined.
  *
- * MobileShell already caps phones at 430px, so these only take effect from lg
- * up — they stop a settings page or an order from being stretched across a
- * whole desktop monitor. Pick by what the page holds, not by which page it is:
+ * Keeps wide catalogs, reading views, and forms comfortably proportioned on
+ * tablets, laptops, and large monitors instead of stretching edge-to-edge.
+ * Pick by what the page holds, not by which page it is:
  *
  * - `wide`    product grids and storefronts
  * - `content` lists and detail pages
  * - `form`    anything that is mostly inputs
  */
 export const PAGE_WIDTH = {
-  wide: "mx-auto w-full max-w-[1240px]",
+  wide: "mx-auto w-full max-w-[1280px]",
   content: "mx-auto w-full max-w-[880px]",
   form: "mx-auto w-full max-w-[640px]"
 } as const
@@ -179,7 +179,7 @@ export function BottomSheet({
     <div className="fixed inset-0 z-50">
       <button
         aria-label="Close sheet"
-        className="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-black/65"
         onClick={onClose}
       />
       <div
@@ -187,8 +187,8 @@ export function BottomSheet({
         aria-modal="true"
         aria-label={title}
         className={cn(
-          "absolute inset-x-0 bottom-0 max-h-[88vh] overflow-hidden rounded-t-[28px] border-t border-border bg-surface shadow-2xl",
-          "md:inset-x-auto md:bottom-auto md:left-1/2 md:top-1/2 md:max-h-[86vh] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[28px] md:border",
+          "absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-hidden rounded-t-[24px] border-t border-border bg-surface shadow-2xl",
+          "md:inset-x-auto md:bottom-auto md:left-1/2 md:top-1/2 md:max-h-[86dvh] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[24px] md:border",
           size === "lg" ? "md:w-[min(940px,92vw)]" : "md:w-[min(620px,92vw)]"
         )}
       >
@@ -196,7 +196,7 @@ export function BottomSheet({
         <div className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-border md:hidden" />
         <div
           className={cn(
-            "flex items-center px-5 py-4 md:px-6",
+            "flex items-center px-4 py-3.5 sm:px-5 sm:py-4 md:px-6",
             titleHidden ? "justify-end" : "justify-between"
           )}
         >
@@ -216,7 +216,7 @@ export function BottomSheet({
             <FiX />
           </button>
         </div>
-        <div className="max-h-[calc(88vh-72px)] overflow-y-auto px-5 pb-8 md:max-h-[calc(86vh-76px)] md:px-6">
+        <div className="max-h-[calc(88dvh-72px)] overflow-y-auto px-4 pb-8 sm:px-5 md:max-h-[calc(86dvh-76px)] md:px-6">
           {children}
         </div>
       </div>

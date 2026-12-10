@@ -93,7 +93,7 @@ export function FloatingWhatsApp() {
         <div
           role="dialog"
           aria-label={`Chat with ${store.name} on WhatsApp`}
-          className="fixed bottom-[calc(env(safe-area-inset-bottom)+150px)] right-4 z-40 flex w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl shadow-2xl lg:bottom-24 lg:right-6"
+          className="fixed bottom-[calc(env(safe-area-inset-bottom)+146px)] right-3 z-40 flex w-[min(22rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl shadow-2xl sm:right-4 md:bottom-24 md:right-6"
         >
           <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3 text-white">
             <span className="relative shrink-0">
@@ -176,7 +176,7 @@ export function FloatingWhatsApp() {
         aria-expanded={open}
         aria-label={open ? "Close WhatsApp chat" : "Chat with us on WhatsApp"}
         onClick={() => setOpen((current) => !current)}
-        className="fixed bottom-[calc(env(safe-area-inset-bottom)+84px)] right-4 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg transition hover:brightness-110 active:scale-95 lg:bottom-6 lg:right-6"
+        className="fixed bottom-[calc(env(safe-area-inset-bottom)+80px)] right-3 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg transition hover:brightness-110 active:scale-95 sm:right-4 sm:h-14 sm:w-14 md:bottom-6 md:right-6"
       >
         {open ? (
           <FiX className="text-[26px]" />

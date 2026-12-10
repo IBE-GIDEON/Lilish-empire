@@ -4,7 +4,7 @@ import Link from "next/link"
 import { use, useEffect, useState } from "react"
 
 import { useCart } from "@/components/providers/cart-provider"
-import { Card, SectionHeading } from "@/components/ui"
+import { Card, PAGE_WIDTH, SectionHeading } from "@/components/ui"
 import {
   getOrderStatusMeta,
   getPaymentMethodMeta,
@@ -105,10 +105,10 @@ export default function OrderConfirmationPage({
     : null
 
   return (
-    <div className="space-y-4 p-4 pb-safe-nav">
+    <div className={`${PAGE_WIDTH.content} space-y-4 px-3 py-4 pb-safe-nav sm:px-4 md:px-6 lg:py-8`}>
       <SectionHeading title="Order confirmation" />
-      <Card className="p-6 text-center">
-        <p className="text-2xl font-bold text-ink">
+      <Card className="p-4 text-center sm:p-6">
+        <p className="text-xl font-bold text-ink sm:text-2xl">
           {awaitingCard ? "Waiting for your payment" : "Your order is in"}
         </p>
         <p className="mt-2 text-sm leading-6 text-muted">
@@ -140,30 +140,30 @@ export default function OrderConfirmationPage({
         {order ? (
           <div className="mt-5 space-y-3 rounded-[24px] bg-canvas p-4 text-left">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-sm text-muted">Order ID</span>
+              <span className="shrink-0 text-sm text-muted">Order ID</span>
               <span className="truncate font-semibold text-ink">{order.id}</span>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-muted">Status</span>
-              <span className="font-semibold text-brand">
+            <div className="flex items-center justify-between gap-3">
+              <span className="shrink-0 text-sm text-muted">Status</span>
+              <span className="text-right font-semibold text-brand">
                 {orderStatusMeta?.label}
               </span>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-muted">Total</span>
-              <span className="font-semibold text-ink">
+            <div className="flex items-center justify-between gap-3">
+              <span className="shrink-0 text-sm text-muted">Total</span>
+              <span className="text-right font-semibold text-ink">
                 {formatCurrency(order.totalAmount)}
               </span>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-muted">Payment method</span>
-              <span className="font-semibold text-ink">
+            <div className="flex items-center justify-between gap-3">
+              <span className="shrink-0 text-sm text-muted">Payment method</span>
+              <span className="text-right font-semibold text-ink">
                 {paymentMethodMeta?.label}
               </span>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-muted">Payment status</span>
-              <span className="font-semibold text-ink">
+            <div className="flex items-center justify-between gap-3">
+              <span className="shrink-0 text-sm text-muted">Payment status</span>
+              <span className="text-right font-semibold text-ink">
                 {paymentStatusMeta?.label}
               </span>
             </div>
@@ -181,7 +181,7 @@ export default function OrderConfirmationPage({
           </div>
         ) : null}
 
-        <div className="mt-5 grid grid-cols-2 gap-3">
+        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
           <Link
             href={order ? `/orders/${order.id}` : "/orders"}
             className="inline-flex items-center justify-center rounded-full bg-chrome px-4 py-3 text-sm font-semibold text-white"

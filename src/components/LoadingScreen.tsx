@@ -53,7 +53,7 @@ export default function LoadingScreen({
         isFadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      <h1 className="font-cursive flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-5 gap-y-1 text-center text-5xl sm:text-7xl md:text-8xl font-normal leading-tight text-[#E01936]">
+      <h1 className="font-cursive flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-5 gap-y-1 text-center text-[clamp(2.35rem,9.5vw,6.25rem)] font-normal leading-tight text-[#E01936]">
         {BRAND_WORDS.map(({ text, delayMs }) => (
           <span
             key={text}

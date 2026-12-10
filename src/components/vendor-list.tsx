@@ -131,7 +131,7 @@ export function VendorList({
           ))}
         </div>
       ) : (
-        <div className="mx-auto w-full max-w-[1240px] lg:px-6">{renderedVendors}</div>
+        <div className="mx-auto w-full max-w-[1280px] md:px-6">{renderedVendors}</div>
       )}
       {hasMore ? (
         <div className="border-t border-border px-4 py-3 text-center text-xs text-muted">

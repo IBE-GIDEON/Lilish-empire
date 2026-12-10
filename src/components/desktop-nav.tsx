@@ -26,13 +26,13 @@ export function DesktopNav() {
   })
 
   return (
-    <header className="sticky top-0 z-40 hidden border-b border-white/10 bg-[#070708]/95 lg:block">
-      <div className="mx-auto flex h-[72px] w-full max-w-[1240px] items-center gap-6 px-6">
-        <Link href="/shop" aria-label="Lilish Beauty Empire — shop home">
+    <header className="sticky top-0 z-40 hidden border-b border-white/10 bg-[#070708]/95 md:block">
+      <div className="mx-auto flex h-[68px] w-full max-w-[1280px] items-center gap-3 px-4 lg:h-[72px] lg:gap-6 lg:px-6">
+        <Link href="/shop" aria-label="Lilish Beauty Empire — shop home" className="shrink-0">
           <BrandLockup tone="light" priority />
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-1">
+        <nav aria-label="Primary" className="flex items-center gap-0.5 lg:gap-1">
           {LINKS.map((link) => {
             const active =
               link.href === "/shop"
@@ -46,21 +46,21 @@ export function DesktopNav() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition",
+                  "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition lg:gap-2 lg:px-4 lg:py-2.5 lg:text-sm",
                   active
                     ? "bg-white/10 text-white"
                     : "text-muted hover:bg-white/5 hover:text-white"
                 )}
               >
-                <Icon aria-hidden="true" />
-                {link.label}
+                <Icon aria-hidden="true" className="shrink-0" />
+                <span>{link.label}</span>
               </Link>
             )
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3">
-          <span className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white/75">
+        <div className="ml-auto flex shrink-0 items-center gap-2 lg:gap-3">
+          <span className="hidden items-center rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white/75 xl:inline-flex">
             ₦ NGN · Port Harcourt
           </span>
 
@@ -69,10 +69,12 @@ export function DesktopNav() {
               {showStoreLink ? (
                 <Link
                   href={vendorProfile ? "/seller/products" : "/onboarding/seller"}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-white/30 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-white/30 hover:text-white lg:px-4 lg:py-2.5 lg:text-sm"
                 >
                   <FiShoppingBag aria-hidden="true" />
-                  {vendorProfile ? "Manage store" : "Start selling"}
+                  <span className="hidden lg:inline">
+                    {vendorProfile ? "Manage store" : "Start selling"}
+                  </span>
                 </Link>
               ) : null}
               <Link
@@ -83,7 +85,7 @@ export function DesktopNav() {
                 <Avatar
                   src={profile.profilePhotoUrl}
                   alt={profile.fullName}
-                  className="h-10 w-10"
+                  className="h-9 w-9 lg:h-10 lg:w-10"
                 />
               </Link>
             </>
@@ -91,16 +93,17 @@ export function DesktopNav() {
             <>
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white/85 transition hover:bg-white/5 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-white/85 transition hover:bg-white/5 hover:text-white lg:gap-2 lg:px-4 lg:py-2.5 lg:text-sm"
               >
                 <FiUser aria-hidden="true" />
-                Sign in
+                <span>Sign in</span>
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex items-center rounded-full bg-[#C8102E] px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-[#E01936]"
+                className="inline-flex items-center rounded-full bg-[#C8102E] px-4 py-2 text-xs font-semibold text-white shadow-soft transition hover:bg-[#E01936] lg:px-5 lg:py-2.5 lg:text-sm"
               >
-                Create account
+                <span className="hidden lg:inline">Create account</span>
+                <span className="lg:hidden">Join</span>
               </Link>
             </>
           )}

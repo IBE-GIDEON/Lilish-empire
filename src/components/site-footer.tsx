@@ -23,8 +23,8 @@ export function SiteFooter() {
   const socials = SOCIAL_LINKS.filter((social) => social.href.trim())
 
   return (
-    <footer className="hidden bg-plum text-white lg:block">
-      <div className="mx-auto w-full max-w-[1240px] px-4 py-8 lg:px-6 lg:py-10">
+    <footer className="hidden bg-plum text-white md:block">
+      <div className="mx-auto w-full max-w-[1280px] px-4 py-8 md:px-6 lg:py-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <BrandLockup tone="light" />

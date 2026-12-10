@@ -181,7 +181,7 @@ export function VendorStoreClient({
   return (
     <div className="pb-safe-nav">
       <div className="relative">
-        <div className="h-44 overflow-hidden bg-gradient-to-br from-plum via-plum to-rose/60 lg:h-72">
+        <div className="h-44 overflow-hidden bg-gradient-to-br from-plum via-plum to-rose/60 sm:h-52 md:h-64 lg:h-72">
           {data.vendor.storePhotoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -191,11 +191,11 @@ export function VendorStoreClient({
             />
           ) : null}
         </div>
-        <div className="relative z-10 mx-auto -mt-12 w-full max-w-[1240px] px-4 lg:-mt-16 lg:px-6">
+        <div className="relative z-10 mx-auto -mt-12 w-full max-w-[1280px] px-3 sm:px-4 md:-mt-14 md:px-6 lg:-mt-16">
           <Card className="overflow-hidden">
-            <div className="p-4">
-              <div className="flex items-start gap-4">
-                <div className="h-24 w-24 overflow-hidden rounded-full border-4 border-surface bg-brand/10">
+            <div className="p-4 sm:p-5">
+              <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
+                <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-4 border-surface bg-brand/10 sm:h-20 sm:w-20 md:h-24 md:w-24">
                   {data.vendor.storePhotoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -205,11 +205,11 @@ export function VendorStoreClient({
                     />
                   ) : null}
                 </div>
-                <div className="min-w-0 flex-1 pt-2">
-                  <p className="text-xl font-bold text-ink">
+                <div className="min-w-0 flex-1 sm:pt-1">
+                  <p className="text-lg font-bold text-ink sm:text-xl">
                     {data.vendor.storeName}
                   </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted sm:text-sm">
                     <span className="rounded-full bg-canvas px-2.5 py-1">
                       {formatCategory(data.vendor.category)}
                     </span>
@@ -229,8 +229,9 @@ export function VendorStoreClient({
                   </div>
                 </div>
               </div>
-              <div className="mt-5 grid grid-cols-2 gap-3 lg:max-w-md">
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
                 <Button
+                  className="w-full sm:w-auto sm:min-w-[156px]"
                   onClick={() =>
                     productRef.current?.scrollIntoView({ behavior: "smooth" })
                   }
@@ -241,10 +242,10 @@ export function VendorStoreClient({
                   href={buildWhatsAppUrl(data.vendor.whatsappNumber) ?? "#"}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-whatsapp/25 bg-surface px-4 py-3 text-sm font-semibold text-whatsapp transition hover:bg-whatsapp/5"
+                  className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-whatsapp/25 bg-surface px-5 py-3 text-center text-sm font-semibold text-whatsapp transition hover:bg-whatsapp/5 sm:w-auto"
                 >
-                  <FiMessageCircle />
-                  Chat Seller on WhatsApp
+                  <FiMessageCircle className="shrink-0" />
+                  <span>Chat Seller on WhatsApp</span>
                 </a>
               </div>
             </div>
@@ -252,16 +253,16 @@ export function VendorStoreClient({
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[1240px] space-y-6 px-4 py-6 lg:px-6 lg:py-8">
+      <div className="mx-auto w-full max-w-[1280px] space-y-6 px-3 py-5 sm:px-4 sm:py-6 md:px-6 lg:py-8">
         <div ref={productRef}>
           <SectionHeading title="Products" />
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
             {data.products.map((product) => {
               const primaryImage = getPrimaryProductImage(product)
               return (
                 <div
                   key={product.id}
-                  className="overflow-hidden rounded-md border border-border/70 bg-surface text-left shadow-soft transition"
+                  className="perf-card overflow-hidden rounded-md border border-border/70 bg-surface text-left shadow-soft transition"
                 >
                   {/* Image + stock overlay */}
                   <button
@@ -281,7 +282,7 @@ export function VendorStoreClient({
                     <RemoteImage
                       src={primaryImage}
                       alt={product.name}
-                      sizes="(max-width: 430px) 50vw, (max-width: 1024px) 33vw, 260px"
+                      sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 25vw"
                       className={product.inStock ? undefined : "opacity-40"}
                     />
 
@@ -294,7 +295,7 @@ export function VendorStoreClient({
                       </div>
                     ) : (
                       /* In stock — small dot badge top-left */
-                      <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white/90">
+                      <span className="absolute left-2 top-2 flex items-center gap-1.5 rounded-full bg-black/75 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white/90 sm:left-2.5 sm:top-2.5 sm:px-2.5 sm:py-1">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#DAB866]" />
                         In Stock
                       </span>
@@ -302,7 +303,7 @@ export function VendorStoreClient({
 
                     {/* Photo count — bottom right */}
                     {product.photoUrls.length > 1 ? (
-                      <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/60 px-2 py-1 text-[10px] font-semibold text-white">
+                      <span className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-semibold text-white sm:bottom-2.5 sm:right-2.5 sm:py-1">
                         +{product.photoUrls.length - 1}
                       </span>
                     ) : null}
@@ -312,9 +313,9 @@ export function VendorStoreClient({
                   <button
                     type="button"
                     onClick={() => openProduct(product)}
-                    className="block w-full p-3 text-left"
+                    className="block w-full p-2.5 text-left sm:p-3"
                   >
-                    <p className="line-clamp-2 text-sm font-semibold leading-5 text-ink">
+                    <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink sm:text-sm sm:leading-5">
                       {product.name}
                     </p>
                     <PriceTag
@@ -358,7 +359,7 @@ export function VendorStoreClient({
                 {allReviews.map((review) => (
                   <article
                     key={review.id}
-                    className="flex w-[270px] shrink-0 snap-start flex-col justify-between rounded-lg border border-border bg-canvas p-4 sm:w-[310px]"
+                    className="flex w-[250px] shrink-0 snap-start flex-col justify-between rounded-lg border border-border bg-canvas p-3.5 sm:w-[300px] sm:p-4 md:w-[320px]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3">

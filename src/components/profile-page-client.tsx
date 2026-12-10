@@ -192,16 +192,16 @@ export function ProfilePageClient() {
   })
 
   return (
-    <div className={cn(PAGE_WIDTH.form, "space-y-4 p-4 pb-safe-nav lg:py-8")}>
+    <div className={cn(PAGE_WIDTH.form, "space-y-4 px-3 py-4 pb-safe-nav sm:px-4 md:px-6 lg:py-8")}>
       <SectionHeading title="Profile" />
 
-      <Card className="p-5">
-        <div className="flex items-start gap-4">
-          <label className="relative cursor-pointer">
+      <Card className="p-4 sm:p-5">
+        <div className="flex flex-col items-start gap-4 sm:flex-row">
+          <label className="relative shrink-0 cursor-pointer">
             <Avatar
               src={photoPreview}
               alt={profile.fullName}
-              className="h-20 w-20"
+              className="h-16 w-16 sm:h-20 sm:w-20"
             />
             <input
               className="hidden"
@@ -472,7 +472,7 @@ export function ProfilePageClient() {
                   </div>
                   <FiUser className="text-brand" />
                 </div>
-                <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
                   <Link
                     href="/onboarding/seller"
                     className="inline-flex items-center justify-center rounded-full bg-chrome px-4 py-3 text-sm font-semibold text-white"
@@ -488,20 +488,20 @@ export function ProfilePageClient() {
                 </div>
               </Card>
 
-              <Card className="grid grid-cols-3 gap-3 p-5 text-center">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-muted">
+              <Card className="grid grid-cols-3 gap-2 p-4 text-center sm:gap-3 sm:p-5">
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-muted sm:text-xs sm:tracking-[0.18em]">
                     Orders
                   </p>
-                  <p className="mt-2 text-xl font-bold text-ink">
+                  <p className="mt-2 text-lg font-bold text-ink sm:text-xl">
                     {analytics?.totalOrders ?? 0}
                   </p>
                 </div>
-                <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-muted">
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-muted sm:text-xs sm:tracking-[0.18em]">
                     Revenue
                   </p>
-                  <p className="mt-2 text-xl font-bold text-ink">
+                  <p className="mt-2 truncate text-base font-bold text-ink sm:text-xl">
                     {new Intl.NumberFormat("en-NG", {
                       style: "currency",
                       currency: "NGN",
@@ -509,11 +509,11 @@ export function ProfilePageClient() {
                     }).format(analytics?.totalRevenue ?? 0)}
                   </p>
                 </div>
-                <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-muted">
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-muted sm:text-xs sm:tracking-[0.18em]">
                     Rating
                   </p>
-                  <p className="mt-2 text-xl font-bold text-ink">
+                  <p className="mt-2 text-lg font-bold text-ink sm:text-xl">
                     {(analytics?.averageRating ?? 0).toFixed(1)}
                   </p>
                 </div>

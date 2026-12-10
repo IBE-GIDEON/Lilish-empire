@@ -115,6 +115,12 @@ html.dark {
   padding-bottom: calc(env(safe-area-inset-bottom) + 96px);
 }
 
+@media (min-width: 768px) {
+  .pb-safe-nav {
+    padding-bottom: 2.5rem;
+  }
+}
+
 .perf-card {
   content-visibility: auto;
   contain-intrinsic-size: 260px 320px;
