@@ -148,6 +148,17 @@ html.dark {
   display: none;
 }
 
+/* Hide iOS Safari's native gray play button overlay on background ambient videos */
+video::-webkit-media-controls,
+video::-webkit-media-controls-enclosure,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-play-button {
+  display: none !important;
+  opacity: 0 !important;
+  -webkit-appearance: none !important;
+  pointer-events: none !important;
+}
+
 .pb-safe-nav {
   padding-bottom: 1.5rem;
 }
