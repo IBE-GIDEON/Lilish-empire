@@ -257,12 +257,12 @@ export function VendorStoreClient({
         <div ref={productRef}>
           <SectionHeading title="Products" />
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
-            {data.products.map((product) => {
+            {data.products.map((product, index) => {
               const primaryImage = getPrimaryProductImage(product)
               return (
                 <div
                   key={product.id}
-                  className="perf-card overflow-hidden rounded-md border border-border/70 bg-surface text-left shadow-soft transition"
+                  className="overflow-hidden rounded-md border border-border/70 bg-surface text-left shadow-soft transition"
                 >
                   {/* Image + stock overlay */}
                   <button
@@ -277,14 +277,20 @@ export function VendorStoreClient({
                         alt: product.name
                       })
                     }
-                    className="relative block aspect-square w-full overflow-hidden bg-canvas"
+                    className="relative block w-full overflow-hidden bg-canvas p-0 text-left"
                   >
-                    <RemoteImage
-                      src={primaryImage}
-                      alt={product.name}
-                      sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 25vw"
-                      className={product.inStock ? undefined : "opacity-40"}
-                    />
+                    <div className="relative w-full pb-[100%]">
+                      <RemoteImage
+                        src={primaryImage}
+                        alt={product.name}
+                        priority={index < 4}
+                        className={
+                          product.inStock
+                            ? "absolute inset-0 h-full w-full object-cover"
+                            : "absolute inset-0 h-full w-full object-cover opacity-40"
+                        }
+                      />
+                    </div>
 
                     {/* Out of stock — centred overlay */}
                     {!product.inStock ? (

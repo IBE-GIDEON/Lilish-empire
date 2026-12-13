@@ -8,6 +8,9 @@ import {
   getBuyerOrdersDemo,
   getDemoUserByEmail,
   getDemoUserById,
+  getInitialMarketplaceSearchResults,
+  getInitialProductFeed,
+  getInitialVendorDetailDemo,
   getMarketplaceSearchResults,
   getProductFeed,
   getOrderByIdDemo,
@@ -402,7 +405,7 @@ const userProfileCache = new Map<string, CacheEntry<UserProfile | null>>()
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const inFlight = new Map<string, Promise<any>>()
 const HIDDEN_ORDERS_KEY = "lilish-hidden-orders"
-const PERSISTED_CACHE_KEY = "lilish-persisted-cache-v3"
+const PERSISTED_CACHE_KEY = "lilish-persisted-cache-v4"
 const PERSISTED_CACHE_TTL_MS = 10 * 60 * 1000
 const MAX_SEARCH_TOKEN_GROUPS = 12
 const MAX_SEARCH_FILTER_VARIANTS = 60
@@ -1297,30 +1300,23 @@ function removeOrderFromVisibleCaches(orderId: string, actor: OrderArchiveActor)
   }
 }
 
-export function peekCachedVendors(query = ""): VendorSnapshot[] {
-  return (
-    readPersistedCache<VendorSnapshot[]>(
-      persistedCacheKeys.vendors(query.trim().toLowerCase())
-    ) ?? []
-  )
+export function peekCachedVendors(_query = ""): VendorSnapshot[] {
+  return []
 }
 
 export function peekCachedMarketplaceSearch(
   query = ""
 ): MarketplaceSearchResults {
-  return (
-    readPersistedCache<MarketplaceSearchResults>(
-      persistedCacheKeys.marketplaceSearch(query.trim().toLowerCase())
-    ) ?? { products: [], vendors: [] }
-  )
+  if (!hasSupabase && canUseDemoMode) {
+    return getInitialMarketplaceSearchResults(query)
+  }
+  return { products: [], vendors: [] }
 }
 
 export function peekCachedProductFeed(query = ""): ProductSearchResult[] {
-  const cached = readPersistedCache<ProductSearchResult[]>(
-    persistedCacheKeys.productFeed(query.trim().toLowerCase())
-  )
-  if (cached?.length) return cached
-  if (!hasSupabase && canUseDemoMode) return getProductFeed(query)
+  if (!hasSupabase && canUseDemoMode) {
+    return getInitialProductFeed(query)
+  }
   return []
 }
 
@@ -1337,11 +1333,9 @@ export function peekCachedSellerOrders(userId: string): OrderDetail[] {
 }
 
 export function peekCachedVendorDetail(vendorId: string): VendorDetail | null {
-  const cached = normalizeCachedVendorDetail(
-    readPersistedCache<VendorDetail>(persistedCacheKeys.vendorDetail(vendorId))
-  )
-  if (cached) return cached
-  if (!hasSupabase && canUseDemoMode) return getVendorDetailDemo(vendorId)
+  if (!hasSupabase && canUseDemoMode) {
+    return getInitialVendorDetailDemo(vendorId)
+  }
   return null
 }
 

@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 
 interface LoadingScreenProps {
-  /** Total time before fading out in ms (default: 2650) */
+  /** Total time before fading out in ms (default: 2050) */
   duration?: number;
   /** Keep visible without auto-dismissing (used by Next.js loading.tsx) */
   indeterminate?: boolean;
+  onFadeStart?: () => void;
   onComplete?: () => void;
 }
 
@@ -19,6 +20,7 @@ const BRAND_WORDS = [
 export default function LoadingScreen({
   duration = 2050,
   indeterminate = false,
+  onFadeStart,
   onComplete,
 }: LoadingScreenProps) {
   const [isFadingOut, setIsFadingOut] = useState(false);
@@ -29,6 +31,7 @@ export default function LoadingScreen({
 
     const fadeTimer = setTimeout(() => {
       setIsFadingOut(true);
+      onFadeStart?.();
     }, duration);
 
     const unmountTimer = setTimeout(() => {
@@ -40,7 +43,7 @@ export default function LoadingScreen({
       clearTimeout(fadeTimer);
       clearTimeout(unmountTimer);
     };
-  }, [duration, indeterminate, onComplete]);
+  }, [duration, indeterminate, onFadeStart, onComplete]);
 
   if (isUnmounted) return null;
 

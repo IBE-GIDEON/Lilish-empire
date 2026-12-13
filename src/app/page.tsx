@@ -1,11 +1,5 @@
-import LoadingScreen from "@/components/LoadingScreen";
-import HeroVideoPortal from "@/components/HeroVideoPortal";
+import PortalEntry from "@/components/PortalEntry";
 
 export default function Home() {
-  return (
-    <>
-      <LoadingScreen />
-      <HeroVideoPortal />
-    </>
-  );
+  return <PortalEntry />;
 }

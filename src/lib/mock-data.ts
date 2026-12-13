@@ -72,8 +72,8 @@ export function createInitialDemoState(): DemoState {
         description: "Three full-to-the-tips raw human hair wave bundles curated for seamless installs and custom wig making.",
         price: 155000,
         compareAtPrice: 175000,
-        photoUrl: "/banners/lilish-hero-hair.jpg",
-        photoUrls: ["/banners/lilish-hero-hair.jpg", "/banners/tile-bundles.jpg"],
+        photoUrl: "/banners/tile-bundles.jpg",
+        photoUrls: ["/banners/tile-bundles.jpg", "/banners/lilish-hero-hair.jpg"],
         inStock: true,
         createdAt: daysAgo(2)
       },

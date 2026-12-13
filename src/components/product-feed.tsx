@@ -64,8 +64,8 @@ export function ProductFeed({
         </div>
       ) : products.length > 0 ? (
         <div className="mx-auto grid w-full max-w-[1280px] grid-cols-2 gap-2.5 px-3 pb-5 pt-4 sm:gap-3.5 sm:px-4 md:grid-cols-3 md:px-6 lg:gap-5 xl:grid-cols-4">
-          {products.map((product) => (
-            <ProductFeedCard key={product.id} product={product} />
+          {products.map((product, index) => (
+            <ProductFeedCard key={product.id} product={product} priority={index < 4} />
           ))}
         </div>
       ) : (
@@ -83,7 +83,13 @@ export function ProductFeed({
   )
 }
 
-function ProductFeedCard({ product }: { product: ProductSearchResult }) {
+function ProductFeedCard({
+  product,
+  priority = false
+}: {
+  product: ProductSearchResult
+  priority?: boolean
+}) {
   const primaryImage = getPrimaryProductImage(product)
 
   const [viewerOpen, setViewerOpen] = useState(false)
@@ -92,25 +98,30 @@ function ProductFeedCard({ product }: { product: ProductSearchResult }) {
   )
 
   return (
-    <div className="perf-card overflow-hidden rounded-md border border-border/70 bg-surface text-left transition-colors hover:bg-surface/90">
+    <div className="overflow-hidden rounded-md border border-border/70 bg-surface text-left transition-colors hover:bg-surface/90">
       <button
         type="button"
         onClick={() => viewerImages.length > 0 && setViewerOpen(true)}
         aria-label={`View ${product.name} full screen`}
-        className="relative block aspect-square w-full overflow-hidden bg-canvas"
+        className="relative block w-full overflow-hidden bg-canvas p-0 text-left"
       >
-        {primaryImage ? (
-          <RemoteImage
-            src={primaryImage}
-            alt={product.name}
-            sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 25vw"
-            className={product.inStock ? undefined : "opacity-40"}
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center bg-canvas text-xs font-medium text-muted">
-            No photo
-          </div>
-        )}
+        <div className="relative w-full pb-[100%]">
+          {primaryImage ? (
+            <RemoteImage
+              src={primaryImage}
+              alt={product.name}
+              priority={priority}
+              className={cn(
+                "absolute inset-0 h-full w-full object-cover",
+                !product.inStock && "opacity-40"
+              )}
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center bg-canvas text-xs font-medium text-muted">
+              No photo
+            </div>
+          )}
+        </div>
 
         {/* Out of stock — centred overlay */}
         {!product.inStock ? (

@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { FiArrowRight } from "react-icons/fi"
@@ -53,13 +52,14 @@ export function HeroBanner() {
             )}
             aria-hidden={slideIndex !== index}
           >
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={slide.image}
-              alt=""
-              fill
-              priority={slideIndex === 0}
-              sizes="(max-width: 1024px) 100vw, 1100px"
-              className="object-cover object-[50%_40%]"
+              alt={slide.title}
+              loading={slideIndex === 0 ? "eager" : "lazy"}
+              decoding={slideIndex === 0 ? "sync" : "async"}
+              fetchPriority={slideIndex === 0 ? "high" : undefined}
+              className="absolute inset-0 block h-full w-full object-cover object-[50%_40%]"
             />
             <div
               aria-hidden="true"
@@ -130,20 +130,23 @@ export function CategoryRail() {
           lg, which pinned it to exactly five and wrapped a sixth onto a second
           row. The width below keeps five across on desktop — the rest scroll. */}
       <div className="scrollbar-none mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1 sm:gap-3 md:gap-4 lg:gap-5">
-        {CATEGORY_TILES.map((tile) => (
+        {CATEGORY_TILES.map((tile, index) => (
           <Link
             key={tile.id}
             href={categoryHref(tile)}
-            className="group relative aspect-[3/4] w-[136px] shrink-0 snap-start overflow-hidden rounded-lg border border-border/50 bg-canvas shadow-soft sm:w-[168px] md:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/5)] xl:w-[calc((100%-6.25rem)/6)]"
+            className="group relative block w-[136px] shrink-0 snap-start overflow-hidden rounded-lg border border-border/50 bg-canvas shadow-soft sm:w-[168px] md:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/5)] xl:w-[calc((100%-6.25rem)/6)]"
           >
-            <Image
-              src={tile.image}
-              alt=""
-              fill
-              sizes="(max-width: 639px) 140px, (max-width: 1023px) 24vw, 220px"
-              className="object-cover transition duration-500 group-hover:scale-[1.06]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+            <div className="relative w-full pb-[133.33%]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={tile.image}
+                alt={tile.label}
+                loading={index < 4 ? "eager" : "lazy"}
+                decoding="async"
+                className="absolute inset-0 block h-full w-full object-cover transition duration-500 group-hover:scale-[1.06]"
+              />
+            </div>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-3.5">
               <p className="text-sm font-bold leading-tight text-white">
                 {tile.label}

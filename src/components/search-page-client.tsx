@@ -239,8 +239,12 @@ export function SearchPageClient({
                 </div>
               ) : results.products.length > 0 ? (
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
-                  {results.products.map((product) => (
-                    <ProductSearchCard key={product.id} product={product} />
+                  {results.products.map((product, index) => (
+                    <ProductSearchCard
+                      key={product.id}
+                      product={product}
+                      priority={index < 4}
+                    />
                   ))}
                 </div>
               ) : activeQuery ? (
@@ -291,7 +295,13 @@ export function SearchPageClient({
   )
 }
 
-function ProductSearchCard({ product }: { product: ProductSearchResult }) {
+function ProductSearchCard({
+  product,
+  priority = false
+}: {
+  product: ProductSearchResult
+  priority?: boolean
+}) {
   const primaryImage = getPrimaryProductImage(product)
 
   const [viewerOpen, setViewerOpen] = useState(false)
@@ -300,23 +310,26 @@ function ProductSearchCard({ product }: { product: ProductSearchResult }) {
   )
 
   return (
-    <div className="perf-card overflow-hidden rounded-md border border-border/70 bg-surface text-left transition-colors hover:bg-canvas">
+    <div className="overflow-hidden rounded-md border border-border/70 bg-surface text-left transition-colors hover:bg-canvas">
       <button
         type="button"
         onClick={() => viewerImages.length > 0 && setViewerOpen(true)}
         aria-label={`View ${product.name} full screen`}
-        className="relative block aspect-square w-full overflow-hidden bg-canvas"
+        className="relative block w-full overflow-hidden bg-canvas p-0 text-left"
       >
-        {primaryImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={primaryImage}
-            alt={product.name}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
-        ) : null}
+        <div className="relative w-full pb-[100%]">
+          {primaryImage ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={primaryImage}
+              alt={product.name}
+              loading={priority ? "eager" : "lazy"}
+              decoding={priority ? "sync" : "async"}
+              fetchPriority={priority ? "high" : undefined}
+              className="absolute inset-0 block h-full w-full object-cover"
+            />
+          ) : null}
+        </div>
         {product.photoUrls.length > 1 ? (
           <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-white sm:bottom-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[11px]">
             +{product.photoUrls.length - 1}

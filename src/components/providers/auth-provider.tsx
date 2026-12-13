@@ -100,19 +100,26 @@ function saveAuthSnapshot(snapshot: AuthSnapshot) {
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [bootSnapshot] = useState(readAuthSnapshot)
-  const [sessionUserId, setSessionUserId] = useState<string | null>(
-    bootSnapshot.sessionUserId
-  )
-  const [profile, setProfile] = useState<AuthSessionState["profile"]>(
-    bootSnapshot.profile
-  )
+  // Always start empty so SSR and initial client hydration match identically
+  // (reading localStorage inside render causes React hydration errors on mobile).
+  const [sessionUserId, setSessionUserId] = useState<string | null>(null)
+  const [profile, setProfile] = useState<AuthSessionState["profile"]>(null)
   const [vendorProfile, setVendorProfile] =
-    useState<AuthSessionState["vendorProfile"]>(bootSnapshot.vendorProfile)
-  const [loading, setLoading] = useState(
-    !(bootSnapshot.sessionUserId || bootSnapshot.profile || bootSnapshot.vendorProfile)
-  )
+    useState<AuthSessionState["vendorProfile"]>(null)
+  const [loading, setLoading] = useState(true)
+  const [hydratedSnapshot, setHydratedSnapshot] = useState(false)
   const isDemoMode = canUseDemoMode
+
+  useEffect(() => {
+    const snap = readAuthSnapshot()
+    if (snap.sessionUserId || snap.profile || snap.vendorProfile) {
+      setSessionUserId(snap.sessionUserId)
+      setProfile(snap.profile)
+      setVendorProfile(snap.vendorProfile)
+      setLoading(false)
+    }
+    setHydratedSnapshot(true)
+  }, [])
 
   const refreshProfile = useCallback(
     async (userId?: string | null) => {
@@ -195,6 +202,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   )
 
   useEffect(() => {
+    if (!hydratedSnapshot) return
     if (!sessionUserId && !profile && !vendorProfile) {
       clearAuthSnapshot()
       return
@@ -205,7 +213,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       profile,
       vendorProfile
     })
-  }, [profile, sessionUserId, vendorProfile])
+  }, [hydratedSnapshot, profile, sessionUserId, vendorProfile])
 
   useEffect(() => {
     let ignore = false

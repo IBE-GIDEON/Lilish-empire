@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     ],
   },
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -23,18 +24,7 @@ const nextConfig: NextConfig = {
         hostname: "*.supabase.in",
         pathname: "/storage/v1/object/public/**",
       },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "images.pexels.com",
-      },
     ],
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [390, 430, 768, 1024, 1280, 1600],
-    imageSizes: [64, 96, 128, 200, 215],
   },
   turbopack: {
     root: path.resolve(__dirname),

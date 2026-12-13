@@ -212,12 +212,12 @@ export function ProductManagementClient() {
       />
 
       <div className="grid w-full grid-cols-2 gap-2.5 sm:gap-3.5 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
-        {products.map((product) => {
+        {products.map((product, index) => {
           const primaryImage = getPrimaryProductImage(product)
           return (
           <div
             key={product.id}
-            className="perf-card relative overflow-hidden rounded-md border border-border/70 bg-surface text-left shadow-soft"
+            className="relative overflow-hidden rounded-md border border-border/70 bg-surface text-left shadow-soft"
           >
             <button
               type="button"
@@ -232,11 +232,12 @@ export function ProductManagementClient() {
               className="block w-full text-left"
               onClick={() => openProductEditor(product)}
             >
-            <div className="relative aspect-square overflow-hidden bg-canvas">
+            <div className="relative w-full overflow-hidden bg-canvas pb-[100%]">
               <RemoteImage
                 src={primaryImage}
                 alt={product.name}
-                sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 25vw"
+                priority={index < 4}
+                className="absolute inset-0 h-full w-full object-cover"
               />
               {product.photoUrls.length > 1 ? (
                 <span className="absolute right-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-white">

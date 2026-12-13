@@ -29,6 +29,23 @@ function cloneState<T>(value: T): T {
   return JSON.parse(JSON.stringify(value))
 }
 
+function isHealthyDemoState(candidate: unknown): candidate is DemoState {
+  if (!candidate || typeof candidate !== "object") return false
+  const state = candidate as Partial<DemoState>
+  if (!Array.isArray(state.products) || state.products.length === 0) return false
+  if (!Array.isArray(state.vendors) || state.vendors.length === 0) return false
+  // Self-heal if any cached product still points to dead external Unsplash links
+  const hasBrokenExternalUrl = state.products.some((product) => {
+    const urls = [product.photoUrl, ...(product.photoUrls ?? [])].filter(Boolean)
+    return urls.some(
+      (url) =>
+        typeof url === "string" &&
+        (url.includes("images.unsplash.com") || url.includes("images.pexels.com"))
+    )
+  })
+  return !hasBrokenExternalUrl
+}
+
 export function getDemoState(): DemoState {
   if (typeof window === "undefined") {
     return createInitialDemoState()
@@ -36,7 +53,14 @@ export function getDemoState(): DemoState {
 
   const existing = safeLocalStorage.getItem(DEMO_STATE_KEY)
   if (existing) {
-    return JSON.parse(existing) as DemoState
+    try {
+      const parsed = JSON.parse(existing) as unknown
+      if (isHealthyDemoState(parsed)) {
+        return parsed
+      }
+    } catch {
+      // Corrupt JSON — fall through and reseed cleanly
+    }
   }
 
   const seeded = createInitialDemoState()
@@ -332,6 +356,72 @@ export function getProductFeed(query = ""): ProductSearchResult[] {
   const normalized = query.trim().toLowerCase()
 
   return buildMarketplaceProductMatches(state, normalized).products
+}
+
+/** Pure SSR-safe initial feed (never reads localStorage during render). */
+export function getInitialProductFeed(query = ""): ProductSearchResult[] {
+  const state = createInitialDemoState()
+  const normalized = query.trim().toLowerCase()
+
+  return buildMarketplaceProductMatches(state, normalized).products
+}
+
+export function getInitialVendorDetailDemo(vendorId: string): VendorDetail | null {
+  const state = createInitialDemoState()
+  const vendor = state.vendors.find((item) => item.id === vendorId)
+  if (!vendor) return null
+
+  const owner = state.users.find((user) => user.id === vendor.userId)
+  const products = state.products
+    .filter((product) => product.vendorId === vendorId)
+    .sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
+  const reviews: ReviewWithBuyer[] = state.reviews
+    .filter((review) => review.vendorId === vendorId)
+    .map((review) => ({
+      ...review,
+      buyerName:
+        state.users.find((user) => user.id === review.buyerId)?.fullName ?? "Buyer"
+    }))
+    .sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
+
+  const averageRating =
+    reviews.length > 0
+      ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length
+      : vendor.rating
+
+  return {
+    vendor: { ...vendor, rating: averageRating },
+    owner,
+    products,
+    reviews,
+    averageRating,
+    reviewCount: reviews.length
+  }
+}
+
+export function getInitialMarketplaceSearchResults(
+  query = ""
+): MarketplaceSearchResults {
+  const state = createInitialDemoState()
+  const normalized = query.trim().toLowerCase()
+  const { activeVendors, products } = buildMarketplaceProductMatches(
+    state,
+    normalized
+  )
+
+  return {
+    products: products
+      .sort((left, right) => {
+        if (left.inStock !== right.inStock) {
+          return left.inStock ? -1 : 1
+        }
+        return +new Date(right.createdAt) - +new Date(left.createdAt)
+      })
+      .slice(0, normalized ? 18 : 10),
+    vendors: activeVendors
+      .map((vendor) => buildVendorSnapshot(vendor, state))
+      .slice(0, normalized ? 12 : 6)
+  }
 }
 
 export function getVendorDetailDemo(vendorId: string): VendorDetail | null {

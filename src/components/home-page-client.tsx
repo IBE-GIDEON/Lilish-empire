@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import {
   useCallback,
@@ -167,14 +166,14 @@ export function HomePageClient({
   const header = (
     <>
     <div className="relative overflow-hidden bg-[#09090A] px-3 pb-4 pt-3 text-white sm:px-4 md:px-6 md:pb-4 md:pt-5 lg:pt-6">
-      <Image
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
         src="/banners/lilish-hero-hair.jpg"
         alt=""
-        fill
-        priority
-        quality={55}
-        sizes="100vw"
-        className="pointer-events-none select-none object-cover object-center opacity-15"
+        aria-hidden="true"
+        loading="eager"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 block h-full w-full select-none object-cover object-center opacity-15"
       />
       <div
         aria-hidden="true"
