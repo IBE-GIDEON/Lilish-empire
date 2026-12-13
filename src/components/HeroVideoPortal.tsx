@@ -1,139 +1,168 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
 
-interface HeroClip {
-  src: string;
-  objectPosition: string;
-}
+const HERO_VIDEO_ID = "lilish-hero-video";
 
-const HERO_VIDEOS: HeroClip[] = [
-  {
-    src: "/videos/clip-1.mp4",
-    objectPosition: "object-center",
-  },
-  {
-    src: "/videos/clip-2.mp4",
-    objectPosition: "object-[center_28%]",
-  },
-  {
-    src: "/videos/clip-3.mp4",
-    objectPosition: "object-center",
-  },
-];
+/**
+ * Rendered as raw HTML so iOS Safari, Chrome iOS, Android Chrome, and in-app
+ * WebViews (WhatsApp/Instagram) receive exact lowercase native attributes
+ * (`autoplay loop muted playsinline webkit-playsinline="true"`) at byte 0 of
+ * HTML parse—before React hydrates—and React.memo guarantees React NEVER
+ * re-renders or mutates the <video> node while the loader fades out.
+ */
+const RAW_HERO_VIDEO_HTML = `<video id="${HERO_VIDEO_ID}" autoplay loop muted playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5" disablepictureinpicture preload="auto" poster="/videos/poster-1.jpg" class="absolute inset-0 z-[1] h-full w-full object-cover object-center"><source src="/videos/hero-reel.mp4" type="video/mp4" /></video>`;
 
-function applyMobileAutoplayAttrs(video: HTMLVideoElement) {
-  video.defaultMuted = true;
-  video.muted = true;
-  video.playsInline = true;
-  video.autoplay = true;
-  video.setAttribute("muted", "");
-  video.setAttribute("autoplay", "");
-  video.setAttribute("playsinline", "");
-  video.setAttribute("webkit-playsinline", "true");
-  video.setAttribute("x5-playsinline", "true");
-  video.setAttribute("disablepictureinpicture", "true");
-}
+const StaticHeroVideo = memo(function StaticHeroVideo() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-[1]"
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: RAW_HERO_VIDEO_HTML }}
+    />
+  );
+});
 
 export default function HeroVideoPortal({
   playTrigger = 0,
 }: {
-  /** Incremented when the loading screen starts fading / unmounts to guarantee mobile resume */
+  /** Incremented when the loader starts fading out and unmounts */
   playTrigger?: number;
 }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const hasMountedClipRef = useRef(false);
-  const transitioningRef = useRef(false);
+  const playInFlightRef = useRef(false);
 
-  const attemptPlay = useCallback((video?: HTMLVideoElement | null) => {
-    const el = video ?? videoRef.current;
-    if (!el) return;
-    applyMobileAutoplayAttrs(el);
-    if (!el.paused && el.readyState >= 2) {
+  const ensurePlaying = useCallback(() => {
+    const video = document.getElementById(
+      HERO_VIDEO_ID
+    ) as HTMLVideoElement | null;
+    if (!video) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.loop = true;
+
+    if (!video.paused && !video.ended && video.readyState >= 2) {
       return;
     }
-    const promise = el.play();
-    if (promise && typeof promise.catch === "function") {
-      promise.catch(() => {
-        // Will retry on canplay, loader fade-out, visibilitychange, or first touch
-      });
+
+    if (video.networkState === 0 && video.readyState === 0) {
+      video.load();
+    }
+
+    if (playInFlightRef.current) return;
+    playInFlightRef.current = true;
+
+    try {
+      const result = video.play();
+      if (result && typeof result.then === "function") {
+        result
+          .catch(() => {
+            // Will retry on canplay, loader fade-out, interval, visibilitychange, or first touch
+          })
+          .finally(() => {
+            playInFlightRef.current = false;
+          });
+      } else {
+        playInFlightRef.current = false;
+      }
+    } catch {
+      playInFlightRef.current = false;
     }
   }, []);
 
-  const advanceClip = useCallback(() => {
-    if (transitioningRef.current) return;
-    transitioningRef.current = true;
-    setActiveIndex((prev) => (prev + 1) % HERO_VIDEOS.length);
-  }, []);
-
-  // Trigger play on initial mount and whenever LoadingScreen fades/unmounts
+  // Kick playback immediately when LoadingScreen fades out and finishes
   useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
-    attemptPlay(el);
-    const raf = window.requestAnimationFrame(() => attemptPlay(el));
-    const retry = window.setTimeout(() => attemptPlay(el), 350);
+    ensurePlaying();
+    const raf = window.requestAnimationFrame(ensurePlaying);
+    const t1 = window.setTimeout(ensurePlaying, 200);
+    const t2 = window.setTimeout(ensurePlaying, 600);
+
     return () => {
       window.cancelAnimationFrame(raf);
-      window.clearTimeout(retry);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
     };
-  }, [attemptPlay, playTrigger]);
+  }, [ensurePlaying, playTrigger]);
 
-  // Single-decoder clip switcher: only 1 H.264 hardware decoder is EVER active on mobile
+  // Attach native media readiness + persistent mobile unlock listeners
   useEffect(() => {
-    transitioningRef.current = false;
-    const el = videoRef.current;
-    if (!el) return;
+    const video = document.getElementById(
+      HERO_VIDEO_ID
+    ) as HTMLVideoElement | null;
 
-    if (!hasMountedClipRef.current) {
-      hasMountedClipRef.current = true;
-      attemptPlay(el);
-      return;
+    const onMediaReady = () => ensurePlaying();
+
+    if (video) {
+      video.defaultMuted = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.addEventListener("loadedmetadata", onMediaReady);
+      video.addEventListener("loadeddata", onMediaReady);
+      video.addEventListener("canplay", onMediaReady);
+      video.addEventListener("canplaythrough", onMediaReady);
     }
 
-    applyMobileAutoplayAttrs(el);
-    el.load();
-    attemptPlay(el);
-  }, [activeIndex, attemptPlay]);
+    // Retry every 350ms for up to 7s (handles slow 3G/4G buffering right after loader)
+    let checks = 0;
+    const poll = window.setInterval(() => {
+      checks += 1;
+      const el = document.getElementById(
+        HERO_VIDEO_ID
+      ) as HTMLVideoElement | null;
+      if (!el || (!el.paused && el.currentTime > 0) || checks >= 20) {
+        window.clearInterval(poll);
+        return;
+      }
+      ensurePlaying();
+    }, 350);
 
-  // Persistent mobile fallback (e.g. iOS Low Power Mode): stays active until playback actually starts
-  useEffect(() => {
-    const resumeIfPaused = () => {
-      const el = videoRef.current;
-      if (!el) return;
-      if (el.paused) {
-        attemptPlay(el);
+    const onUserGesture = () => {
+      const el = document.getElementById(
+        HERO_VIDEO_ID
+      ) as HTMLVideoElement | null;
+      if (el && el.paused) {
+        ensurePlaying();
       }
     };
 
     const onVisibility = () => {
       if (document.visibilityState === "visible") {
-        resumeIfPaused();
+        onUserGesture();
       }
     };
 
-    window.addEventListener("touchstart", resumeIfPaused, { passive: true });
-    window.addEventListener("pointerdown", resumeIfPaused, { passive: true });
-    window.addEventListener("click", resumeIfPaused, { passive: true });
-    window.addEventListener("pageshow", resumeIfPaused);
+    window.addEventListener("touchstart", onUserGesture, { passive: true, capture: true });
+    window.addEventListener("touchend", onUserGesture, { passive: true, capture: true });
+    window.addEventListener("pointerdown", onUserGesture, { passive: true, capture: true });
+    window.addEventListener("click", onUserGesture, { passive: true, capture: true });
+    window.addEventListener("scroll", onUserGesture, { passive: true, capture: true });
+    window.addEventListener("pageshow", onUserGesture);
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      window.removeEventListener("touchstart", resumeIfPaused);
-      window.removeEventListener("pointerdown", resumeIfPaused);
-      window.removeEventListener("click", resumeIfPaused);
-      window.removeEventListener("pageshow", resumeIfPaused);
+      window.clearInterval(poll);
+      if (video) {
+        video.removeEventListener("loadedmetadata", onMediaReady);
+        video.removeEventListener("loadeddata", onMediaReady);
+        video.removeEventListener("canplay", onMediaReady);
+        video.removeEventListener("canplaythrough", onMediaReady);
+      }
+      window.removeEventListener("touchstart", onUserGesture, { capture: true });
+      window.removeEventListener("touchend", onUserGesture, { capture: true });
+      window.removeEventListener("pointerdown", onUserGesture, { capture: true });
+      window.removeEventListener("click", onUserGesture, { capture: true });
+      window.removeEventListener("scroll", onUserGesture, { capture: true });
+      window.removeEventListener("pageshow", onUserGesture);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [attemptPlay]);
-
-  const currentClip = HERO_VIDEOS[activeIndex];
+  }, [ensurePlaying]);
 
   return (
     <main className="relative h-[100dvh] w-full overflow-hidden bg-black">
-      {/* Persistent first-frame poster backdrop so mobile never flashes black before/between clips */}
+      {/* Persistent first-frame poster backdrop so mobile never flashes black */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/videos/poster-1.jpg"
@@ -144,26 +173,8 @@ export default function HeroVideoPortal({
         className="pointer-events-none absolute inset-0 z-0 block h-full w-full object-cover object-center"
       />
 
-      {/* Single Hardware-Decoded Full-Bleed Video Element (mod-16 H.264 Baseline 3.1, zero audio) */}
-      <video
-        ref={(el) => {
-          videoRef.current = el;
-          if (el) applyMobileAutoplayAttrs(el);
-        }}
-        src={currentClip.src}
-        poster="/videos/poster-1.jpg"
-        muted
-        autoPlay
-        playsInline
-        preload="auto"
-        disablePictureInPicture
-        onLoadedMetadata={(e) => attemptPlay(e.currentTarget)}
-        onLoadedData={(e) => attemptPlay(e.currentTarget)}
-        onCanPlay={(e) => attemptPlay(e.currentTarget)}
-        onEnded={advanceClip}
-        onError={advanceClip}
-        className={`absolute inset-0 z-[1] h-full w-full object-cover ${currentClip.objectPosition}`}
-      />
+      {/* Memoized raw-HTML single looping video (all 3 clips crossfaded, zero JS src swaps) */}
+      <StaticHeroVideo />
 
       {/* Static Dark Scrim for Button Contrast */}
       <div
