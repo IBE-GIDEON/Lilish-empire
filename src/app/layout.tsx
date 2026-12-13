@@ -43,6 +43,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#000000",
 };
 
@@ -53,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${greatVibes.variable} ${cormorant.variable} ${montserrat.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-black text-[#E01936] font-sans selection:bg-[#E01936] selection:text-white">
+      <body className="min-h-[100dvh] w-full bg-black text-[#E01936] font-sans selection:bg-[#E01936] selection:text-white">
         {children}
       </body>
     </html>

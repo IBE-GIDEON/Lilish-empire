@@ -14,7 +14,7 @@ export default function StoreLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="store-shell min-h-screen bg-app text-ink">
+    <div className="store-shell min-h-[100dvh] w-full overflow-x-clip bg-app text-ink">
       <AppProviders>
         <MobileShell>{children}</MobileShell>
       </AppProviders>

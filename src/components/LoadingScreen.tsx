@@ -52,7 +52,7 @@ export default function LoadingScreen({
       role="status"
       aria-live="polite"
       aria-label="Lilish Beauty Empire"
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black px-6 select-none will-change-[opacity] transition-opacity duration-500 ease-out ${
+      className={`fixed inset-0 z-50 flex h-[100dvh] w-full items-center justify-center overflow-hidden overscroll-none bg-black px-6 select-none will-change-[opacity] transition-opacity duration-500 ease-out ${
         isFadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >

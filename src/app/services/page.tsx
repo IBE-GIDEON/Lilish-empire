@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-[100dvh] w-full bg-black text-white flex flex-col items-center justify-center px-5 py-12 text-center gap-6">
+    <main className="fixed inset-0 flex h-[100dvh] w-full flex-col items-center justify-center gap-6 overflow-hidden overscroll-none bg-black px-5 py-12 text-center text-white select-none">
       <Link
         href="/"
         className="font-cursive text-[clamp(2.25rem,8vw,3.5rem)] leading-tight text-[#E01936]"

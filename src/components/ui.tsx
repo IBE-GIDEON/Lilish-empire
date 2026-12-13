@@ -36,7 +36,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "w-full rounded-2xl border border-border bg-surface px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand/40 focus:ring-2 focus:ring-brand/10",
+        "w-full rounded-2xl border border-border bg-surface px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted focus:border-brand/40 focus:ring-2 focus:ring-brand/10 md:text-sm",
         className
       )}
       {...props}
@@ -51,7 +51,7 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        "min-h-[112px] w-full rounded-2xl border border-border bg-surface px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand/40 focus:ring-2 focus:ring-brand/10",
+        "min-h-[112px] w-full rounded-2xl border border-border bg-surface px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted focus:border-brand/40 focus:ring-2 focus:ring-brand/10 md:text-sm",
         className
       )}
       {...props}

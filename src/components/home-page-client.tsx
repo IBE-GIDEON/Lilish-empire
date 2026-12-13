@@ -165,7 +165,7 @@ export function HomePageClient({
   )
   const header = (
     <>
-    <div className="relative overflow-hidden bg-[#09090A] px-3 pb-4 pt-3 text-white sm:px-4 md:px-6 md:pb-4 md:pt-5 lg:pt-6">
+    <div className="relative overflow-hidden bg-[#09090A] px-3 pb-4 pt-[calc(env(safe-area-inset-top)+12px)] text-white sm:px-4 md:px-6 md:pb-4 md:pt-5 lg:pt-6">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/banners/lilish-hero-hair.jpg"

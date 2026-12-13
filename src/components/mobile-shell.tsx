@@ -25,13 +25,15 @@ const GlobalCart = dynamic(
  */
 export function MobileShell({ children }: PropsWithChildren) {
   return (
-    <div className="min-h-[100dvh] w-full bg-app">
+    <div className="min-h-[100dvh] w-full overflow-x-clip bg-app">
       <div className="flex min-h-[100dvh] w-full flex-col bg-canvas">
         <DesktopNav />
         <OfflineBanner />
         <GlobalCart />
         <FloatingWhatsApp />
-        <main className="min-h-0 flex-1 w-full">{children}</main>
+        <main className="min-h-0 flex-1 w-full pb-[calc(env(safe-area-inset-bottom)+84px)] md:pb-0">
+          {children}
+        </main>
         <SiteFooter />
         <BottomNav />
       </div>

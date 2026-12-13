@@ -161,7 +161,7 @@ export default function HeroVideoPortal({
   }, [ensurePlaying]);
 
   return (
-    <main className="relative h-[100dvh] w-full overflow-hidden bg-black">
+    <main className="fixed inset-0 h-[100dvh] w-full overflow-hidden overscroll-none bg-black select-none">
       {/* Persistent first-frame poster backdrop so mobile never flashes black */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -187,7 +187,7 @@ export default function HeroVideoPortal({
       />
 
       {/* Minimal Top Brand Mark */}
-      <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-center px-4 pt-5 sm:px-6 sm:pt-8 md:pt-10">
+      <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-center px-4 pt-[calc(env(safe-area-inset-top)+20px)] sm:px-6 sm:pt-[calc(env(safe-area-inset-top)+32px)] md:pt-10">
         <Link
           href="/"
           className="font-cursive text-[clamp(1.7rem,5vw,2.65rem)] tracking-normal text-[#E01936] [text-shadow:0_4px_18px_rgba(0,0,0,0.95)] transition-opacity duration-300 hover:opacity-85"
@@ -197,7 +197,7 @@ export default function HeroVideoPortal({
       </header>
 
       {/* Center Minimal Luxury 2-Button Portal */}
-      <section className="relative z-20 flex h-full w-full items-center justify-center px-5 py-20 sm:px-8">
+      <section className="relative z-20 flex h-full w-full items-center justify-center px-5 pb-[calc(env(safe-area-inset-bottom)+64px)] pt-[calc(env(safe-area-inset-top)+64px)] sm:px-8">
         <div className="flex w-full max-w-[280px] flex-col items-center justify-center gap-3.5 sm:max-w-none sm:flex-row sm:gap-5">
           <Link
             href="/shop"
